@@ -4,6 +4,17 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>نورس سامي الأشقر | الموقع الرسمي ومكتبة المؤلفات والمقالات</title>
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem('naowras_site_palette_v1') === 'burgundy') {
+          document.documentElement.classList.add('charcoal-burgundy');
+        }
+      } catch (e) {
+        // Keep the current palette if storage is unavailable.
+      }
+    })();
+  </script>
   <meta name="description" content="الموقع الرسمي للأستاذ نورس سامي الأشقر: محامٍ وكاتب ومحلل سياسي وباحث قانوني وتاريخي. مكتبة المؤلفات الموثّقة بـ DOI، أرشيف المقالات الصحفية والتحليلية، وروابط التوثيق الأكاديمي." />
   <meta name="author" content="نورس سامي الأشقر" />
   <link rel="canonical" href="https://avnaowrasalashkar-dev.github.io/" />
@@ -232,7 +243,7 @@
         <button id="paletteToggle" type="button" aria-label="العودة إلى الألوان الحالية"
                 title="العودة إلى الألوان الحالية"
                 class="h-8 px-2.5 rounded-lg border border-white/15 hover:border-bronze-400/70 text-bronze-200 text-[11px] font-semibold flex items-center gap-1.5 transition-colors">
-          <span class="w-3 h-3 rounded-full bg-[#7a2f3e] border border-white/20"></span>
+          <span id="paletteSwatch" class="w-3 h-3 rounded-full bg-[#7a2f3e] border border-white/20"></span>
           <span id="paletteLabel" class="hidden sm:inline">الألوان الحالية</span>
         </button>
 
@@ -1287,21 +1298,27 @@
         const root = document.documentElement;
         const label = document.getElementById('paletteLabel');
         const button = document.getElementById('paletteToggle');
+        const swatch = document.getElementById('paletteSwatch');
         const isBurgundy = palette === 'burgundy';
         root.classList.toggle('charcoal-burgundy', isBurgundy);
+        root.dataset.palette = isBurgundy ? 'burgundy' : 'current';
         if (label) label.textContent = isBurgundy ? 'الألوان الحالية' : 'الفحمي والعنابي';
+        if (swatch) {
+          swatch.classList.toggle('bg-[#7a2f3e]', isBurgundy);
+          swatch.classList.toggle('bg-[#243447]', !isBurgundy);
+        }
         if (button) {
           button.setAttribute('aria-label', isBurgundy ? 'العودة إلى الألوان الحالية' : 'تطبيق الأسود الفحمي والعنابي');
           button.setAttribute('title', isBurgundy ? 'العودة إلى الألوان الحالية' : 'تطبيق الأسود الفحمي والعنابي');
         }
       }
 
-      let savedPalette = 'burgundy';
+      let savedPalette = 'current';
       try {
-        savedPalette = localStorage.getItem(STORAGE_KEY_PALETTE) || 'burgundy';
-        if (!['burgundy', 'current'].includes(savedPalette)) savedPalette = 'burgundy';
+        savedPalette = localStorage.getItem(STORAGE_KEY_PALETTE) || 'current';
+        if (!['burgundy', 'current'].includes(savedPalette)) savedPalette = 'current';
       } catch (e) {
-        savedPalette = 'burgundy';
+        savedPalette = 'current';
       }
       applyPalette(savedPalette);
 
