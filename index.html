@@ -334,11 +334,11 @@
           أرشيف المقالات الصحفية والتحليلية
         </h2>
         <p class="text-slatebrand-600 dark:text-[#c7ccd2] text-xs sm:text-sm mt-1.5 max-w-2xl">
-          أرشيف مرجعي للمقالات المنشورة، مع إمكانية قراءة المقال كاملاً داخل الموقع أو فتحه على المدونة الأصلية.
+          تُحدَّث المقالات هنا <strong class="text-slatebrand-800 dark:text-[#f1efea]">تلقائياً من مدونة «الأشقر نورس»</strong> فور نشرها، مع إمكانية قراءة المقال كاملاً داخل الموقع أو فتحه على المدونة الأصلية.
         </p>
         <div id="blogSyncStatus" class="inline-flex items-center gap-2 mt-2.5 px-3 py-1 rounded-full text-[11px] font-medium bg-stonebg-card dark:bg-slatebrand-900 border border-stonebg-line dark:border-white/10 text-slatebrand-600 dark:text-[#c7ccd2]">
-          <span class="w-2 h-2 rounded-full bg-bronze-500" aria-hidden="true"></span>
-          <span>الفهرس المحلي للقراءة المباشرة</span>
+          <span class="w-2 h-2 rounded-full bg-bronze-500 animate-pulse" aria-hidden="true"></span>
+          <span>جاري مزامنة أحدث المقالات تلقائياً من المدونة…</span>
         </div>
       </div>
 
@@ -1178,6 +1178,76 @@
         });
       }
 
+      function loadBloggerFeed() {
+        const statusEl = document.getElementById('blogSyncStatus');
+        const heroCountEl = document.getElementById('heroArticleCount');
+        const cbName = '__naowrasBloggerFeedCb';
+        let settled = false;
+
+        const timeoutId = setTimeout(() => {
+          if (settled) return;
+          settled = true;
+          if (statusEl) {
+            statusEl.innerHTML = '<span class="w-2 h-2 rounded-full bg-slate-400" aria-hidden="true"></span><span>يُعرض الفهرس المرجعي الحالي (تعذّر الوصول اللحظي للمدونة)</span>';
+          }
+        }, 7000);
+
+        window[cbName] = function (data) {
+          if (settled) return;
+          settled = true;
+          clearTimeout(timeoutId);
+
+          try {
+            const entries = data?.feed?.entry || [];
+            if (!entries.length) return;
+
+            syncedBloggerArticles = entries.map((entry, i) => {
+              const title = entry.title?.$t?.trim() || 'بدون عنوان';
+              const rawContent = entry.content?.$t || entry.summary?.$t || '';
+              const cleanText = stripHtmlText(rawContent);
+              const excerpt = cleanText.length > 155
+                ? cleanText.slice(0, 155).trim() + '…'
+                : cleanText;
+              const altLink = (entry.link || []).find(link => link.rel === 'alternate');
+
+              return {
+                id: 'blog-' + i,
+                title,
+                category: entry.category?.[0]?.term || 'مقالات تحليلية',
+                date: formatArabicDate(entry.published?.$t || ''),
+                summary: excerpt,
+                contentHtml: sanitizeBloggerHtml(rawContent),
+                source: 'مدونة الأشقر نورس',
+                url: altLink?.href || 'https://alashkarnaowras.blogspot.com/'
+              };
+            });
+
+            if (heroCountEl) heroCountEl.textContent = String(syncedBloggerArticles.length);
+            if (statusEl) {
+              statusEl.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-600 dark:bg-emerald-400" aria-hidden="true"></span><span>مُحدَّث تلقائياً من المدونة · ${syncedBloggerArticles.length} مقالاً</span>`;
+            }
+            renderArticles();
+          } catch (error) {
+            if (statusEl) {
+              statusEl.innerHTML = '<span class="w-2 h-2 rounded-full bg-slate-400" aria-hidden="true"></span><span>يُعرض الفهرس المرجعي الحالي</span>';
+            }
+          }
+        };
+
+        const script = document.createElement('script');
+        script.src = 'https://alashkarnaowras.blogspot.com/feeds/posts/default?alt=json-in-script&max-results=36&callback=' + cbName;
+        script.async = true;
+        script.onerror = () => {
+          if (settled) return;
+          settled = true;
+          clearTimeout(timeoutId);
+          if (statusEl) {
+            statusEl.innerHTML = '<span class="w-2 h-2 rounded-full bg-slate-400" aria-hidden="true"></span><span>يُعرض الفهرس المرجعي الحالي</span>';
+          }
+        };
+        document.body.appendChild(script);
+      }
+
       // Theme management
       function applyTheme(theme) {
         const root = document.documentElement;
@@ -1302,7 +1372,7 @@
 
       // Export articles JSON
       document.getElementById('exportArticlesBtn').addEventListener('click', () => {
-        const all = [...customArticles, ...DEFAULT_ARTICLES];
+        const all = [...customArticles, ...(syncedBloggerArticles.length ? syncedBloggerArticles : DEFAULT_ARTICLES)];
         const blob = new Blob([JSON.stringify(all, null, 2)], { type: 'application/json;charset=utf-8' });
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
@@ -1332,6 +1402,11 @@
       renderBooks();
       renderArticles();
       wireReaderModalControls();
+      if ('requestIdleCallback' in window) {
+        requestIdleCallback(loadBloggerFeed, { timeout: 1500 });
+      } else {
+        setTimeout(loadBloggerFeed, 300);
+      }
     })();
   </script>
 </body>
