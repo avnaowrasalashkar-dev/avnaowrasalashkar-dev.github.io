@@ -318,7 +318,12 @@
       </div>
     </div>
 
-    <div id="booksGrid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+    <div id="booksGrid" class="grid grid-cols-1 md:grid-cols-2 gap-6" aria-busy="true">
+      <div class="h-[360px] rounded-2xl border border-stonebg-line dark:border-white/10 bg-stonebg-card dark:bg-slatebrand-900 animate-pulse"></div>
+      <div class="h-[360px] rounded-2xl border border-stonebg-line dark:border-white/10 bg-stonebg-card dark:bg-slatebrand-900 animate-pulse"></div>
+      <div class="h-[360px] rounded-2xl border border-stonebg-line dark:border-white/10 bg-stonebg-card dark:bg-slatebrand-900 animate-pulse"></div>
+      <div class="h-[360px] rounded-2xl border border-stonebg-line dark:border-white/10 bg-stonebg-card dark:bg-slatebrand-900 animate-pulse"></div>
+    </div>
   </section>
 
   <section id="articles" class="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-14">
@@ -369,7 +374,14 @@
       </div>
     </div>
 
-    <div id="articlesList" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    <div id="articlesList" class="grid grid-cols-1 md:grid-cols-2 gap-4" aria-busy="true">
+      <div class="h-[220px] rounded-2xl border border-stonebg-line dark:border-white/10 bg-stonebg-card dark:bg-slatebrand-900 animate-pulse"></div>
+      <div class="h-[220px] rounded-2xl border border-stonebg-line dark:border-white/10 bg-stonebg-card dark:bg-slatebrand-900 animate-pulse"></div>
+      <div class="h-[220px] rounded-2xl border border-stonebg-line dark:border-white/10 bg-stonebg-card dark:bg-slatebrand-900 animate-pulse"></div>
+      <div class="h-[220px] rounded-2xl border border-stonebg-line dark:border-white/10 bg-stonebg-card dark:bg-stonebg-card animate-pulse"></div>
+      <div class="h-[220px] rounded-2xl border border-stonebg-line dark:border-white/10 bg-stonebg-card dark:bg-slatebrand-900 animate-pulse"></div>
+      <div class="h-[220px] rounded-2xl border border-stonebg-line dark:border-white/10 bg-stonebg-card dark:bg-slatebrand-900 animate-pulse"></div>
+    </div>
     <p id="articlesEmpty" class="hidden text-center text-slate-500 dark:text-slate-400 py-10 text-sm">
       لم يتم العثور على مقالات مطابقة لبحثك. جرّب كلمة أخرى أو أضف المقال مباشرةً من زر «إضافة مقال صحفي».
     </p>
@@ -836,6 +848,7 @@
       function renderBooks() {
         const grid = document.getElementById('booksGrid');
         if (!grid) return;
+        grid.setAttribute('aria-busy', 'false');
         const filtered = BOOKS.filter(b => currentBookFilter === 'all' || b.category === currentBookFilter);
 
         grid.innerHTML = filtered.map(book => `
@@ -1085,6 +1098,7 @@
         const list = document.getElementById('articlesList');
         const empty = document.getElementById('articlesEmpty');
         if (!list || !empty) return;
+        list.setAttribute('aria-busy', 'false');
 
         // If Blogger live articles loaded, display customArticles + live Blogger posts; otherwise fallback to curated DEFAULT_ARTICLES
         const sourceList = syncedBloggerArticles.length > 0
