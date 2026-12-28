@@ -25,49 +25,8 @@
   <link rel="icon" type="image/png" href="favicon.png" />
   <link rel="apple-touch-icon" href="favicon.png" />
 
-  <!-- Google Fonts: Arabic Editorial Typography -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          colors: {
-            slatebrand: {
-              950: '#16202b',
-              900: '#1e2b3a',
-              800: '#243447',
-              700: '#31455c',
-              600: '#455160',
-            },
-            stonebg: {
-              base: '#f1f0ec',
-              card: '#faf9f7',
-              soft: '#e8e6e0',
-              line: '#dbd8d0',
-            },
-            bronze: {
-              700: '#735730',
-              600: '#8c6d3f',
-              500: '#a38252',
-              400: '#bfa071',
-              200: '#e5d8c2',
-              100: '#f0e9dd',
-            },
-          },
-          fontFamily: {
-            display: ['Cairo', 'IBM Plex Sans Arabic', 'Tahoma', 'sans-serif'],
-            sans: ['IBM Plex Sans Arabic', 'Cairo', 'Tahoma', 'sans-serif'],
-          },
-        },
-      },
-    };
-  </script>
+  <!-- Compiled Tailwind CSS -->
+  <link rel="stylesheet" href="assets/styles.css" />
 
   <!-- Structured Data (JSON-LD Person) -->
   <script type="application/ld+json">
@@ -96,11 +55,11 @@
 
   <style>
     body {
-      font-family: 'IBM Plex Sans Arabic', 'Cairo', Tahoma, sans-serif;
+      font-family: Tahoma, Arial, sans-serif;
       overflow-x: hidden;
     }
     h1, h2, h3, .font-display {
-      font-family: 'Cairo', 'IBM Plex Sans Arabic', Tahoma, sans-serif;
+      font-family: Tahoma, Arial, sans-serif;
     }
     .soft-divider {
       height: 1px;
@@ -163,7 +122,7 @@
     /* In-site Reader Modal typography */
     .reader-prose p { margin-bottom: 1.05rem; line-height: 1.95; }
     .reader-prose h1, .reader-prose h2, .reader-prose h3, .reader-prose h4 {
-      font-family: 'Cairo', 'Tajawal', sans-serif;
+      font-family: Tahoma, Arial, sans-serif;
       font-weight: 700;
       margin-top: 1.5rem;
       margin-bottom: 0.65rem;
@@ -1423,7 +1382,11 @@
       renderBooks();
       renderArticles();
       wireReaderModalControls();
-      loadBloggerFeed();
+      if ('requestIdleCallback' in window) {
+        requestIdleCallback(() => loadBloggerFeed(), { timeout: 1500 });
+      } else {
+        setTimeout(loadBloggerFeed, 300);
+      }
     })();
   </script>
 </body>
