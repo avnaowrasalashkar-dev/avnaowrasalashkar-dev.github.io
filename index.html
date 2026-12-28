@@ -16,8 +16,8 @@
   <meta property="og:description" content="مكتبة المؤلفات الموثّقة بمعرّفات DOI، أرشيف المقالات الصحفية والتحليلية، وروابط التوثيق الأكاديمي للأستاذ نورس سامي الأشقر." />
   <meta property="og:url" content="https://avnaowrasalashkar-dev.github.io/" />
   <meta property="og:image" content="https://avnaowrasalashkar-dev.github.io/og-image.jpg" />
-  <meta property="og:image:width" content="2400" />
-  <meta property="og:image:height" content="1260" />
+  <meta property="og:image:width" content="1600" />
+  <meta property="og:image:height" content="840" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="نورس سامي الأشقر | الموقع الرسمي ومكتبة المؤلفات والمقالات" />
   <meta name="twitter:description" content="مكتبة المؤلفات الموثّقة بمعرّفات DOI، أرشيف المقالات الصحفية والتحليلية، وروابط التوثيق الأكاديمي للأستاذ نورس سامي الأشقر." />
@@ -202,7 +202,7 @@
   <header class="sticky top-0 z-40 bg-slatebrand-800/95 dark:bg-slatebrand-950/95 backdrop-blur-md border-b border-bronze-500/25">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-4">
       <a href="#top" class="flex items-center gap-2.5 shrink-0 group">
-        <img src="assets/logo.png" alt="شعار الأشقر نورس" class="w-9 h-9 rounded-full object-cover border border-bronze-400/60 shrink-0" width="36" height="36" />
+        <img src="assets/logo.webp" alt="شعار الأشقر نورس" class="w-9 h-9 rounded-full object-cover border border-bronze-400/60 shrink-0" width="36" height="36" loading="eager" decoding="async" />
         <div class="leading-tight">
           <div class="font-display font-bold text-[#f5f3ee] text-sm sm:text-base group-hover:text-bronze-200 transition-colors">
             نورس سامي الأشقر
@@ -262,8 +262,11 @@
 
   <!-- Compact Editorial Hero -->
   <section id="top" class="relative overflow-hidden bg-slatebrand-800 text-[#f5f3ee] border-b border-bronze-500/25">
-    <img src="assets/hero-frame.jpg"
+    <img src="assets/hero-frame.webp"
          alt="" aria-hidden="true"
+         width="1200" height="675"
+         fetchpriority="low"
+         decoding="async"
          class="absolute inset-0 w-full h-full object-cover object-center opacity-20 mix-blend-luminosity" />
     <div class="hero-scrim absolute inset-0"></div>
 
@@ -272,9 +275,11 @@
         <!-- Official Portrait + Identity -->
         <div class="flex flex-col sm:flex-row items-center sm:items-center text-center sm:text-right gap-5 sm:gap-6">
           <div class="relative shrink-0">
-            <img src="assets/portrait.jpg"
+            <img src="assets/portrait.webp"
                  alt="المحامي نورس سامي الأشقر"
-                 width="160" height="160"
+                 width="320" height="320"
+                 fetchpriority="high"
+                 decoding="async"
                  class="w-32 h-32 sm:w-40 sm:h-40 rounded-full object-cover object-top ring-4 ring-bronze-400/80 shadow-xl bg-slatebrand-900" />
           </div>
           <div class="max-w-xl">
@@ -660,7 +665,7 @@
           pages: '111 صفحة',
           status: 'منشور وموثّق بـ DOI دائم',
           statusClass: 'bg-[#e6ece8] text-[#2f4f3e] dark:bg-[#23382e] dark:text-[#b7d3c4] border-[#c8d6cd] dark:border-[#345041]',
-          cover: 'assets/cover-1.jpg',
+          cover: 'assets/cover-1.webp',
           doi: '10.5281/zenodo.25527652',
           license: 'CC BY-NC-ND 4.0',
           summary: 'يتكوّن الكتاب من مقدمة المؤلف، و4 أبواب (11 فصلاً) تشمل مشروعاً دستورياً متكاملاً من 54 مادة مع مذكرته الإيضاحية وخارطة الانتقال، والخاتمة، وقائمة المراجع المدققة و41 حاشية سفلية.',
@@ -682,7 +687,7 @@
           pages: '69 حاشية + 3 ملاحق',
           status: 'منشور وموثّق بـ DOI دائم',
           statusClass: 'bg-[#e6ece8] text-[#2f4f3e] dark:bg-[#23382e] dark:text-[#b7d3c4] border-[#c8d6cd] dark:border-[#345041]',
-          cover: 'assets/cover-2.jpg',
+          cover: 'assets/cover-2.webp',
           doi: '10.5281/zenodo.25573033',
           conceptDoi: '10.5281/zenodo.25573032',
           license: 'CC BY-NC-ND 4.0',
@@ -705,7 +710,7 @@
           pages: '126 صفحة · 42 حاشية',
           status: 'مخطوطة جاهزة للنشر',
           statusClass: 'bg-bronze-100 text-bronze-700 dark:bg-[#322b20] dark:text-bronze-200 border-bronze-200 dark:border-[#4c402f]',
-          cover: 'assets/cover-3.jpg',
+          cover: 'assets/cover-3.webp',
           doi: '',
           license: 'جميع الحقوق محفوظة للمؤلف',
           summary: 'رصد تاريخي موثّق مدعّم بثلاث خرائط تضاريسية أصلية (القوس الجبلي الموحّد، موجات الهجرة والاستيطان، ومسرح الثورة السورية الكبرى 1925–1927)، إضافةً إلى 4 صور أرشيفية و4 لوحات حفر معماري كلاسيكي.',
@@ -723,7 +728,7 @@
           pages: 'نحو 67,000 كلمة',
           status: 'قيد الإعداد النهائي',
           statusClass: 'bg-bronze-100 text-bronze-700 dark:bg-[#322b20] dark:text-bronze-200 border-bronze-200 dark:border-[#4c402f]',
-          cover: 'assets/cover-4.jpg',
+          cover: 'assets/cover-4.webp',
           doi: '',
           license: 'جميع الحقوق محفوظة للمؤلف',
           summary: 'دراسة سياسية وتاريخية موسّعة تدمج 30 شخصية محورية في معجم الشخصيات والخط الزمني والفصول، مع تغطية محدّثة لتحوّلات المشرق العربي وسورية حتى سقوط النظام في 8 كانون الأول 2024 والمرحلة الانتقالية.',
@@ -874,7 +879,7 @@
           <article class="card-lift rounded-2xl bg-stonebg-card dark:bg-slatebrand-900 border border-stonebg-line dark:border-white/10 overflow-hidden hover:border-bronze-600/45 hover:shadow-md flex flex-col sm:flex-row">
             <div class="sm:w-40 md:w-44 shrink-0 p-4 sm:p-0 bg-slatebrand-800/95 flex items-center justify-center">
               <div class="book-cover-frame w-36 sm:w-full sm:h-full sm:rounded-none">
-                <img src="${book.cover}" alt="غلاف ${escapeHtml(book.title)}" class="w-full h-full object-cover object-bottom opacity-90" />
+                <img src="${book.cover}" alt="غلاف ${escapeHtml(book.title)}" width="600" height="800" loading="lazy" decoding="async" class="w-full h-full object-cover object-bottom opacity-90" />
                 <div class="book-cover-overlay absolute inset-0 flex flex-col justify-between p-3.5 text-center">
                   <div class="text-[10px] tracking-wide text-bronze-200 font-medium">${escapeHtml(book.categoryLabel)}</div>
                   <div class="my-auto pb-6">
