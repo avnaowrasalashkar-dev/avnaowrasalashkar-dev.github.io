@@ -1178,74 +1178,32 @@
         });
       }
 
-      function loadBloggerFeed() {
+      function loadSyncedArticles() {
         const statusEl = document.getElementById('blogSyncStatus');
         const heroCountEl = document.getElementById('heroArticleCount');
-        const cbName = '__naowrasBloggerFeedCb';
-        let settled = false;
-
-        const timeoutId = setTimeout(() => {
-          if (settled) return;
-          settled = true;
-          if (statusEl) {
-            statusEl.innerHTML = '<span class="w-2 h-2 rounded-full bg-slate-400" aria-hidden="true"></span><span>يُعرض الفهرس المرجعي الحالي (تعذّر الوصول اللحظي للمدونة)</span>';
-          }
-        }, 7000);
-
-        window[cbName] = function (data) {
-          if (settled) return;
-          settled = true;
-          clearTimeout(timeoutId);
-
-          try {
-            const entries = data?.feed?.entry || [];
-            if (!entries.length) return;
-
-            syncedBloggerArticles = entries.map((entry, i) => {
-              const title = entry.title?.$t?.trim() || 'بدون عنوان';
-              const rawContent = entry.content?.$t || entry.summary?.$t || '';
-              const cleanText = stripHtmlText(rawContent);
-              const excerpt = cleanText.length > 155
-                ? cleanText.slice(0, 155).trim() + '…'
-                : cleanText;
-              const altLink = (entry.link || []).find(link => link.rel === 'alternate');
-
-              return {
-                id: 'blog-' + i,
-                title,
-                category: entry.category?.[0]?.term || 'مقالات تحليلية',
-                date: formatArabicDate(entry.published?.$t || ''),
-                summary: excerpt,
-                contentHtml: sanitizeBloggerHtml(rawContent),
-                source: 'مدونة الأشقر نورس',
-                url: altLink?.href || 'https://alashkarnaowras.blogspot.com/'
-              };
-            });
-
+        fetch('naowras-articles.json', { cache: 'no-store' })
+          .then(response => {
+            if (!response.ok) throw new Error('sync file unavailable');
+            return response.json();
+          })
+          .then(articles => {
+            if (!Array.isArray(articles) || !articles.length) throw new Error('no synced articles');
+            syncedBloggerArticles = articles.map(article => ({
+              ...article,
+              contentHtml: sanitizeBloggerHtml(article.contentHtml || ''),
+              date: article.date || formatArabicDate(article.published || '')
+            }));
             if (heroCountEl) heroCountEl.textContent = String(syncedBloggerArticles.length);
             if (statusEl) {
               statusEl.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-600 dark:bg-emerald-400" aria-hidden="true"></span><span>مُحدَّث تلقائياً من المدونة · ${syncedBloggerArticles.length} مقالاً</span>`;
             }
             renderArticles();
-          } catch (error) {
+          })
+          .catch(() => {
             if (statusEl) {
               statusEl.innerHTML = '<span class="w-2 h-2 rounded-full bg-slate-400" aria-hidden="true"></span><span>يُعرض الفهرس المرجعي الحالي</span>';
             }
-          }
-        };
-
-        const script = document.createElement('script');
-        script.src = 'https://alashkarnaowras.blogspot.com/feeds/posts/default?alt=json-in-script&max-results=36&callback=' + cbName;
-        script.async = true;
-        script.onerror = () => {
-          if (settled) return;
-          settled = true;
-          clearTimeout(timeoutId);
-          if (statusEl) {
-            statusEl.innerHTML = '<span class="w-2 h-2 rounded-full bg-slate-400" aria-hidden="true"></span><span>يُعرض الفهرس المرجعي الحالي</span>';
-          }
-        };
-        document.body.appendChild(script);
+          });
       }
 
       // Theme management
@@ -1403,9 +1361,9 @@
       renderArticles();
       wireReaderModalControls();
       if ('requestIdleCallback' in window) {
-        requestIdleCallback(loadBloggerFeed, { timeout: 1500 });
+        requestIdleCallback(loadSyncedArticles, { timeout: 1500 });
       } else {
-        setTimeout(loadBloggerFeed, 300);
+        setTimeout(loadSyncedArticles, 300);
       }
     })();
   </script>
