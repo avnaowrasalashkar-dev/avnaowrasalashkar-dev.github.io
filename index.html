@@ -8,6 +8,8 @@
   <meta name="author" content="نورس سامي الأشقر" />
   <link rel="canonical" href="https://avnaowrasalashkar-dev.github.io/" />
 
+  <link rel="preload" as="image" href="assets/portrait.webp" type="image/webp" fetchpriority="high" />
+
   <!-- Open Graph / Social Sharing -->
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="ar_SY" />
@@ -94,6 +96,14 @@
     }
     .card-lift:hover {
       transform: translateY(-2px);
+    }
+    #articlesList {
+      min-height: 720px;
+    }
+    @media (max-width: 767px) {
+      #articlesList {
+        min-height: 1320px;
+      }
     }
     .tab-btn[aria-pressed="true"] {
       background-color: #243447;
@@ -832,7 +842,7 @@
           <article class="card-lift rounded-2xl bg-stonebg-card dark:bg-slatebrand-900 border border-stonebg-line dark:border-white/10 overflow-hidden hover:border-bronze-600/45 hover:shadow-md flex flex-col sm:flex-row">
             <div class="sm:w-40 md:w-44 shrink-0 p-4 sm:p-0 bg-slatebrand-800/95 flex items-center justify-center">
               <div class="book-cover-frame w-36 sm:w-full sm:h-full sm:rounded-none">
-                <img src="${book.cover}" alt="غلاف ${escapeHtml(book.title)}" width="600" height="800" loading="lazy" decoding="async" class="w-full h-full object-cover object-bottom opacity-90" />
+                <img src="${book.cover}" alt="غلاف ${escapeHtml(book.title)}" width="600" height="800" loading="eager" decoding="async" class="w-full h-full object-cover object-bottom opacity-90" />
                 <div class="book-cover-overlay absolute inset-0 flex flex-col justify-between p-3.5 text-center">
                   <div class="text-[10px] tracking-wide text-bronze-200 font-medium">${escapeHtml(book.categoryLabel)}</div>
                   <div class="my-auto pb-6">
