@@ -1,1 +1,4 @@
+User-agent: *
+Allow: /
 
+Sitemap: https://avnaowrasalashkar-dev.github.io/sitemap.xml
