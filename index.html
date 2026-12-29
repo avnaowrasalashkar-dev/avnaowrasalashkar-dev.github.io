@@ -311,10 +311,41 @@
         transition: none;
       }
     }
+    .skip-link {
+      position: fixed;
+      z-index: 100;
+      top: 0.75rem;
+      right: 0.75rem;
+      padding: 0.75rem 1rem;
+      border-radius: 0.75rem;
+      color: #f5f3ee;
+      background: #243447;
+      transform: translateY(-180%);
+      transition: transform 0.15s ease;
+    }
+    .skip-link:focus { transform: translateY(0); }
+    .screen-reader-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+    :focus-visible {
+      outline: 3px solid #bfa071;
+      outline-offset: 3px;
+    }
+    section[id] { scroll-margin-top: 5rem; }
 
   </style>
 </head>
 <body class="bg-stonebg-base text-slatebrand-800 dark:bg-slatebrand-950 dark:text-[#e6e4df] transition-colors duration-300 antialiased">
+
+  <a class="skip-link" href="#main-content">تجاوز إلى المحتوى</a>
 
   <!-- Top Navigation (Calm Muted Slate-Navy) -->
   <header class="sticky top-0 z-40 bg-slatebrand-800/95 dark:bg-slatebrand-950/95 backdrop-blur-md border-b border-bronze-500/25">
@@ -386,6 +417,7 @@
   </header>
 
   <!-- Compact Editorial Hero -->
+  <main id="main-content">
   <section id="top" class="relative overflow-hidden bg-slatebrand-800 text-[#f5f3ee] border-b border-bronze-500/25">
     <div class="hero-scrim absolute inset-0"></div>
 
@@ -490,7 +522,7 @@
           أرشيف المقالات الصحفية والتحليلية
         </h2>
         <p class="text-slatebrand-600 dark:text-[#c7ccd2] text-xs sm:text-sm mt-1.5 max-w-2xl">
-          تُحدَّث المقالات هنا <strong class="text-slatebrand-800 dark:text-[#f1efea]">تلقائياً من مدونة «الأشقر نورس»</strong> فور نشرها، مع إمكانية قراءة المقال كاملاً داخل الموقع أو فتحه على المدونة الأصلية.
+          تُحدَّث المقالات هنا <strong class="text-slatebrand-800 dark:text-[#f1efea]">تلقائياً من مدونة «الأشقر نورس» كل بضع ساعات</strong>، مع إمكانية قراءة المقال كاملاً داخل الموقع أو فتحه على المدونة الأصلية.
         </p>
         <div id="blogSyncStatus" class="inline-flex items-center gap-2 mt-2.5 px-3 py-1 rounded-full text-[11px] font-medium bg-stonebg-card dark:bg-slatebrand-900 border border-stonebg-line dark:border-white/10 text-slatebrand-600 dark:text-[#c7ccd2]">
           <span class="w-2 h-2 rounded-full bg-bronze-500 animate-pulse" aria-hidden="true"></span>
@@ -501,7 +533,7 @@
       <div class="flex flex-wrap gap-2">
         <button id="openAddArticleModal" type="button"
                 class="px-4 py-2 rounded-xl bg-slatebrand-800 hover:bg-slatebrand-700 dark:bg-bronze-500 dark:hover:bg-bronze-400 text-[#f5f3ee] dark:text-slatebrand-950 font-semibold text-xs sm:text-sm transition-colors">
-          + إضافة مقال صحفي
+          + إضافة مقال محلي
         </button>
         <button id="exportArticlesBtn" type="button"
                 class="px-4 py-2 rounded-xl border border-stonebg-line dark:border-white/15 bg-stonebg-card dark:bg-slatebrand-900 hover:border-bronze-600/60 text-slatebrand-800 dark:text-[#e6e4df] font-medium text-xs sm:text-sm transition-colors">
@@ -513,7 +545,8 @@
     <!-- Search & Category Filter Bar -->
     <div class="rounded-2xl bg-stonebg-card dark:bg-slatebrand-900 border border-stonebg-line dark:border-white/10 p-3.5 mb-5 flex flex-col lg:flex-row gap-3 lg:items-center justify-between">
       <div class="relative flex-1 max-w-md">
-        <input id="articleSearch" type="search" placeholder="ابحث في العناوين أو الموضوعات..."
+        <label for="articleSearch" class="screen-reader-only">ابحث في عناوين المقالات وملخصاتها ونصوصها</label>
+        <input id="articleSearch" type="search" placeholder="ابحث في العناوين والملخصات ونص المقال..."
                class="w-full pl-4 pr-10 py-2 rounded-xl bg-stonebg-base dark:bg-slatebrand-800 border border-stonebg-line dark:border-white/10 text-sm focus:outline-none focus:border-bronze-600" />
         <svg class="w-4 h-4 text-slate-400 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
           <circle cx="11" cy="11" r="8"></circle>
@@ -539,8 +572,9 @@
       <div class="h-[220px] rounded-2xl border border-stonebg-line dark:border-white/10 bg-stonebg-card dark:bg-slatebrand-900 animate-pulse"></div>
     </div>
     <p id="articlesEmpty" class="hidden text-center text-slate-500 dark:text-slate-400 py-10 text-sm">
-      لم يتم العثور على مقالات مطابقة لبحثك. جرّب كلمة أخرى أو أضف المقال مباشرةً من زر «إضافة مقال صحفي».
+      لم يتم العثور على مقالات مطابقة لبحثك. جرّب كلمة أخرى أو أضف مقالاً إلى سجلك المحلي.
     </p>
+    <p id="articleResultsStatus" class="screen-reader-only" role="status" aria-live="polite"></p>
 
     <!-- Soft Harmonized Blogger Callout -->
     <div class="mt-7 rounded-2xl bg-stonebg-soft dark:bg-slatebrand-900 text-slatebrand-800 dark:text-[#e6e4df] p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border border-stonebg-line dark:border-white/10">
@@ -629,6 +663,8 @@
     </div>
   </section>
 
+  </main>
+
   <!-- Contact & Footer (Clean, Balanced Muted Slate-Navy) -->
   <footer id="contact" class="bg-slatebrand-800 dark:bg-slatebrand-950 text-[#e6e8eb] border-t border-bronze-500/25">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12">
@@ -674,6 +710,7 @@
   <div id="bookModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slatebrand-950/65 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="bg-stonebg-card dark:bg-slatebrand-900 border border-stonebg-line dark:border-white/15 rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-7 shadow-2xl relative">
       <button id="closeBookModal" type="button" aria-label="إغلاق"
+              data-modal-initial
               class="absolute top-4 left-4 w-9 h-9 rounded-lg border border-stonebg-line dark:border-white/15 hover:border-bronze-600 flex items-center justify-center text-slatebrand-600 dark:text-[#cbd1d8]">
         ✕
       </button>
@@ -685,12 +722,16 @@
   <div id="addArticleModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slatebrand-950/65 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="addArticleTitle">
     <div class="bg-stonebg-card dark:bg-slatebrand-900 border border-stonebg-line dark:border-white/15 rounded-2xl max-w-lg w-full p-6 shadow-2xl relative">
       <button id="closeAddArticleModal" type="button" aria-label="إغلاق"
+              data-modal-initial
               class="absolute top-4 left-4 w-9 h-9 rounded-lg border border-stonebg-line dark:border-white/15 hover:border-bronze-600 flex items-center justify-center text-slatebrand-600 dark:text-[#cbd1d8]">
         ✕
       </button>
       <h3 id="addArticleTitle" class="font-display font-bold text-xl text-slatebrand-800 dark:text-[#f1efea] mb-4">
         إضافة مقال صحفي أو بحثي إلى الأرشيف
       </h3>
+      <p class="text-sm text-slatebrand-600 dark:text-[#c7ccd2] mb-4">
+        تُحفظ هذه الإضافة في هذا المتصفح فقط، ولا تظهر لزوار الموقع الآخرين. استخدم «تصدير JSON» لحفظ نسخة.
+      </p>
       <form id="addArticleForm" class="space-y-3.5 text-sm">
         <div>
           <label for="newArtTitle" class="block font-medium mb-1">عنوان المقال *</label>
@@ -732,7 +773,7 @@
         </div>
         <div class="pt-2 flex items-center justify-end gap-2">
           <button type="button" id="cancelAddArticle" class="px-4 py-2 rounded-xl border border-stonebg-line dark:border-white/15 text-sm">إلغاء</button>
-          <button type="submit" class="px-5 py-2 rounded-xl bg-slatebrand-800 hover:bg-slatebrand-700 dark:bg-bronze-500 dark:hover:bg-bronze-400 text-[#f5f3ee] dark:text-slatebrand-950 font-display font-bold text-sm">حفظ في الأرشيف المحلي</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-slatebrand-800 hover:bg-slatebrand-700 dark:bg-bronze-500 dark:hover:bg-bronze-400 text-[#f5f3ee] dark:text-slatebrand-950 font-display font-bold text-sm">حفظ محلياً</button>
         </div>
       </form>
     </div>
@@ -754,7 +795,7 @@
         <div class="flex items-center gap-1.5 shrink-0">
           <button id="readerFontDec" type="button" title="تصغير الخط" class="px-2.5 py-1 rounded-lg border border-stonebg-line dark:border-white/15 text-xs font-bold text-slatebrand-700 dark:text-[#e6e4df] hover:border-bronze-500/60">A-</button>
           <button id="readerFontInc" type="button" title="تكبير الخط" class="px-2.5 py-1 rounded-lg border border-stonebg-line dark:border-white/15 text-xs font-bold text-slatebrand-700 dark:text-[#e6e4df] hover:border-bronze-500/60">A+</button>
-          <button id="closeReaderModal" type="button" aria-label="إغلاق" class="mr-1 w-8 h-8 rounded-lg flex items-center justify-center text-slatebrand-700 dark:text-[#e6e4df] hover:bg-slatebrand-800/10 dark:hover:bg-white/10 text-lg font-bold">×</button>
+          <button id="closeReaderModal" type="button" aria-label="إغلاق" data-modal-initial class="mr-1 w-8 h-8 rounded-lg flex items-center justify-center text-slatebrand-700 dark:text-[#e6e4df] hover:bg-slatebrand-800/10 dark:hover:bg-white/10 text-lg font-bold">×</button>
         </div>
       </div>
 
@@ -949,8 +990,9 @@
       function saveCustomArticles() {
         try {
           localStorage.setItem(STORAGE_KEY_ARTICLES, JSON.stringify(customArticles));
+          return true;
         } catch (e) {
-          // ignore storage errors
+          return false;
         }
       }
 
@@ -1066,11 +1108,11 @@
         `).join('');
 
         grid.querySelectorAll('.open-book-btn').forEach(btn => {
-          btn.addEventListener('click', () => openBookModal(btn.dataset.openBook));
+          btn.addEventListener('click', () => openBookModal(btn.dataset.openBook, btn));
         });
       }
 
-      function openBookModal(bookId) {
+      function openBookModal(bookId, trigger = document.activeElement) {
         const book = BOOKS.find(b => b.id === bookId);
         if (!book) return;
         const modal = document.getElementById('bookModal');
@@ -1127,22 +1169,85 @@
           copyText(book.citation, 'الاقتباس الأكاديمي');
         });
 
-        modal.classList.remove('hidden');
+        showModal(modal, trigger);
       }
 
       let syncedBloggerArticles = [];
       let currentReaderFont = 16;
+      let lastModalTrigger = null;
+      const articleSearchCache = new WeakMap();
+
+      function showModal(modal, trigger = document.activeElement) {
+        if (!modal) return;
+        lastModalTrigger = trigger instanceof HTMLElement ? trigger : null;
+        modal.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+        const initial = modal.querySelector('[data-modal-initial]') ||
+          modal.querySelector('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])');
+        if (initial) initial.focus();
+      }
+
+      function hideModal(modal) {
+        if (!modal || modal.classList.contains('hidden')) return;
+        modal.classList.add('hidden');
+        if (!document.querySelector('[role="dialog"]:not(.hidden)')) {
+          document.body.style.overflow = '';
+        }
+        if (lastModalTrigger && lastModalTrigger.isConnected) lastModalTrigger.focus();
+        lastModalTrigger = null;
+      }
+
+      document.addEventListener('keydown', event => {
+        const modal = document.querySelector('[role="dialog"]:not(.hidden)');
+        if (!modal) return;
+        if (event.key === 'Escape') {
+          event.preventDefault();
+          hideModal(modal);
+          return;
+        }
+        if (event.key !== 'Tab') return;
+        const focusable = Array.from(modal.querySelectorAll(
+          'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        )).filter(element => element.getClientRects().length);
+        if (!focusable.length) {
+          event.preventDefault();
+          return;
+        }
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (event.shiftKey && (document.activeElement === first || !modal.contains(document.activeElement))) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && (document.activeElement === last || !modal.contains(document.activeElement))) {
+          event.preventDefault();
+          first.focus();
+        }
+      });
 
       function sanitizeBloggerHtml(rawHtml) {
         const tmpl = document.createElement('template');
         tmpl.innerHTML = rawHtml || '';
-        const blocked = tmpl.content.querySelectorAll('script, style, iframe, object, embed, form, input, button');
+        const blocked = tmpl.content.querySelectorAll('script, style, iframe, object, embed, form, input, button, base, meta, link');
         blocked.forEach(el => el.remove());
         tmpl.content.querySelectorAll('*').forEach(el => {
           Array.from(el.attributes).forEach(attr => {
             const name = attr.name.toLowerCase();
-            if (name.startsWith('on') || (name === 'href' && /^\s*javascript:/i.test(attr.value))) {
+            if (name.startsWith('on') || name === 'style' || ['action', 'formaction', 'srcdoc'].includes(name)) {
               el.removeAttribute(attr.name);
+              return;
+            }
+            if (name === 'href' || name === 'src') {
+              let protocol = '';
+              try {
+                protocol = new URL(attr.value, window.location.href).protocol;
+              } catch (e) {
+                el.removeAttribute(attr.name);
+                return;
+              }
+              const allowed = name === 'href'
+                ? ['http:', 'https:', 'mailto:']
+                : ['http:', 'https:'];
+              if (!allowed.includes(protocol)) el.removeAttribute(attr.name);
             }
           });
           if (el.tagName === 'A') {
@@ -1156,10 +1261,41 @@
         return tmpl.innerHTML;
       }
 
+      function safeHttpUrl(value) {
+        try {
+          const url = new URL(String(value || ''), window.location.href);
+          return ['http:', 'https:'].includes(url.protocol) ? url.href : '';
+        } catch (e) {
+          return '';
+        }
+      }
+
       function stripHtmlText(rawHtml) {
         const tmp = document.createElement('div');
         tmp.innerHTML = rawHtml || '';
         return (tmp.textContent || tmp.innerText || '').replace(/\s+/g, ' ').trim();
+      }
+
+      function normalizeSearchText(value) {
+        return String(value || '')
+          .normalize('NFKC')
+          .replace(/[\u064B-\u065F\u0670\u0640]/g, '')
+          .replace(/[أإآٱ]/g, 'ا')
+          .toLocaleLowerCase('ar')
+          .trim();
+      }
+
+      function getArticleSearchText(article) {
+        if (articleSearchCache.has(article)) return articleSearchCache.get(article);
+        const text = normalizeSearchText([
+          article.title,
+          article.summary,
+          article.source,
+          article.category,
+          stripHtmlText(article.contentHtml || '')
+        ].join(' '));
+        articleSearchCache.set(article, text);
+        return text;
       }
 
       function formatArabicDate(isoStr) {
@@ -1173,7 +1309,7 @@
         }
       }
 
-      function openArticleReader(art) {
+      function openArticleReader(art, trigger = document.activeElement) {
         const modal = document.getElementById('articleReaderModal');
         if (!modal || !art) return;
         document.getElementById('readerTitle').textContent = art.title || '';
@@ -1183,14 +1319,15 @@
         bodyEl.style.fontSize = currentReaderFont + 'px';
         bodyEl.innerHTML = art.contentHtml || ('<p>' + escapeHtml(art.summary || '') + '</p>');
         const orig = document.getElementById('readerOriginalLink');
+        const articleUrl = safeHttpUrl(art.url);
         if (orig) {
-          orig.href = art.url || 'https://alashkarnaowras.blogspot.com/';
+          orig.href = articleUrl || 'https://alashkarnaowras.blogspot.com/';
         }
         const copyBtn = document.getElementById('readerCopyLink');
         if (copyBtn) {
           copyBtn.onclick = () => {
-            if (navigator.clipboard && art.url) {
-              navigator.clipboard.writeText(art.url).then(() => {
+            if (navigator.clipboard && articleUrl) {
+              navigator.clipboard.writeText(articleUrl).then(() => {
                 const prev = copyBtn.textContent;
                 copyBtn.textContent = 'تم النسخ ✓';
                 setTimeout(() => copyBtn.textContent = prev, 1800);
@@ -1198,15 +1335,12 @@
             }
           };
         }
-        modal.classList.remove('hidden');
-        document.body.style.overflow = 'hidden';
+        showModal(modal, trigger);
       }
 
       function closeArticleReader() {
         const modal = document.getElementById('articleReaderModal');
-        if (!modal) return;
-        modal.classList.add('hidden');
-        document.body.style.overflow = '';
+        hideModal(modal);
       }
 
       function wireReaderModalControls() {
@@ -1224,9 +1358,6 @@
         if (incBtn && bodyEl) incBtn.addEventListener('click', () => {
           currentReaderFont = Math.min(24, currentReaderFont + 1.5);
           bodyEl.style.fontSize = currentReaderFont + 'px';
-        });
-        document.addEventListener('keydown', (e) => {
-          if (e.key === 'Escape' && modal && !modal.classList.contains('hidden')) closeArticleReader();
         });
       }
 
@@ -1263,19 +1394,16 @@
           : [...customArticles, ...DEFAULT_ARTICLES];
 
         rebuildArticleCategoryFilters(sourceList);
-        const q = currentSearch.trim().toLowerCase();
+        const q = normalizeSearchText(currentSearch);
 
         const filtered = sourceList.filter(art => {
           const catMatch = currentArticleCat === 'all' || art.category === currentArticleCat;
           if (!catMatch) return false;
           if (!q) return true;
-          return (
-            (art.title || '').toLowerCase().includes(q) ||
-            (art.summary || '').toLowerCase().includes(q) ||
-            (art.source || '').toLowerCase().includes(q) ||
-            (art.category || '').toLowerCase().includes(q)
-          );
+          return getArticleSearchText(art).includes(q);
         });
+        const resultsStatus = document.getElementById('articleResultsStatus');
+        if (resultsStatus) resultsStatus.textContent = `عدد النتائج: ${filtered.length}`;
 
         if (!filtered.length) {
           list.innerHTML = '';
@@ -1287,6 +1415,7 @@
         list.innerHTML = filtered.map((art, idx) => {
           const isCustom = String(art.id || '').startsWith('custom-');
           const hasReader = Boolean(art.contentHtml);
+          const articleUrl = safeHttpUrl(art.url);
           return `
             <article class="card-lift rounded-2xl bg-stonebg-card dark:bg-slatebrand-900 border border-stonebg-line dark:border-white/10 p-5 hover:border-bronze-600/45 flex flex-col justify-between">
               <div>
@@ -1311,7 +1440,7 @@
                   ${hasReader
                     ? `<button type="button" data-read-idx="${idx}" class="read-art-btn inline-flex items-center font-semibold text-slatebrand-800 dark:text-bronze-200 hover:underline">قراءة هنا</button>`
                     : ''}
-                  ${art.url ? `<a href="${art.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center font-semibold text-bronze-700 dark:text-bronze-200 hover:underline"><span>${hasReader ? 'المدونة' : 'قراءة المقال'}</span>${ARROW_SVG}</a>` : ''}
+                  ${articleUrl ? `<a href="${escapeHtml(articleUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center font-semibold text-bronze-700 dark:text-bronze-200 hover:underline"><span>${hasReader ? 'المدونة' : 'قراءة المقال'}</span>${ARROW_SVG}</a>` : ''}
                 </div>
               </div>
             </article>
@@ -1321,7 +1450,7 @@
         list.querySelectorAll('.read-art-btn').forEach(btn => {
           btn.addEventListener('click', () => {
             const art = filtered[Number(btn.dataset.readIdx)];
-            if (art) openArticleReader(art);
+            if (art) openArticleReader(art, btn);
           });
         });
 
@@ -1338,7 +1467,7 @@
       function loadSyncedArticles() {
         const statusEl = document.getElementById('blogSyncStatus');
         const heroCountEl = document.getElementById('heroArticleCount');
-        fetch('naowras-articles.json', { cache: 'no-store' })
+        fetch('naowras-articles.json', { cache: 'no-cache' })
           .then(response => {
             if (!response.ok) throw new Error('sync file unavailable');
             return response.json();
@@ -1484,18 +1613,18 @@
 
       // Book modal close
       const bookModal = document.getElementById('bookModal');
-      document.getElementById('closeBookModal').addEventListener('click', () => bookModal.classList.add('hidden'));
+      document.getElementById('closeBookModal').addEventListener('click', () => hideModal(bookModal));
       bookModal.addEventListener('click', e => {
-        if (e.target === bookModal) bookModal.classList.add('hidden');
+        if (e.target === bookModal) hideModal(bookModal);
       });
 
       // Add article modal
       const addModal = document.getElementById('addArticleModal');
-      document.getElementById('openAddArticleModal').addEventListener('click', () => addModal.classList.remove('hidden'));
-      document.getElementById('closeAddArticleModal').addEventListener('click', () => addModal.classList.add('hidden'));
-      document.getElementById('cancelAddArticle').addEventListener('click', () => addModal.classList.add('hidden'));
+      document.getElementById('openAddArticleModal').addEventListener('click', event => showModal(addModal, event.currentTarget));
+      document.getElementById('closeAddArticleModal').addEventListener('click', () => hideModal(addModal));
+      document.getElementById('cancelAddArticle').addEventListener('click', () => hideModal(addModal));
       addModal.addEventListener('click', e => {
-        if (e.target === addModal) addModal.classList.add('hidden');
+        if (e.target === addModal) hideModal(addModal);
       });
 
       document.getElementById('addArticleForm').addEventListener('submit', e => {
@@ -1503,7 +1632,8 @@
         const title = document.getElementById('newArtTitle').value.trim();
         const source = document.getElementById('newArtSource').value.trim();
         const category = document.getElementById('newArtCat').value;
-        const date = document.getElementById('newArtDate').value.trim() || '2026';
+        const date = document.getElementById('newArtDate').value.trim() ||
+          new Date().toLocaleDateString('ar-SY', { month: 'long', year: 'numeric' });
         const url = document.getElementById('newArtUrl').value.trim();
         const summary = document.getElementById('newArtSummary').value.trim();
 
@@ -1517,11 +1647,13 @@
           url,
           summary
         });
-        saveCustomArticles();
+        const saved = saveCustomArticles();
         e.target.reset();
-        addModal.classList.add('hidden');
+        hideModal(addModal);
         renderArticles();
-        showToast('تمت إضافة المقال إلى الأرشيف المحلي');
+        showToast(saved
+          ? 'تم حفظ المقال محلياً في هذا المتصفح'
+          : 'تعذّر حفظ المقال؛ قد تكون مساحة التخزين في المتصفح ممتلئة');
       });
 
       // Export articles JSON
@@ -1537,14 +1669,6 @@
         document.body.removeChild(a);
         URL.revokeObjectURL(url);
         showToast('تم تصدير ملف المقالات بصيغة JSON');
-      });
-
-      // Close modals with Escape
-      document.addEventListener('keydown', e => {
-        if (e.key === 'Escape') {
-          bookModal.classList.add('hidden');
-          addModal.classList.add('hidden');
-        }
       });
 
       // Dynamic year

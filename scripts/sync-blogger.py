@@ -5,9 +5,11 @@ import urllib.request
 from datetime import datetime, timezone
 from html.parser import HTMLParser
 from pathlib import Path
+from urllib.parse import urlsplit
 
 FEED_URL = "https://alashkarnaowras.blogspot.com/feeds/posts/default?alt=json&max-results=36"
 OUTPUT = Path("naowras-articles.json")
+SITEMAP = Path("sitemap.xml")
 
 
 class TextExtractor(HTMLParser):
@@ -42,8 +44,11 @@ class SafeHTMLExtractor(HTMLParser):
             value = value or ""
             if name.startswith("on") or name == "style":
                 continue
-            if name in {"href", "src"} and re.match(r"^\s*javascript:", value, re.I):
-                continue
+            if name in {"href", "src"}:
+                scheme = urlsplit(value.strip()).scheme.lower()
+                allowed_schemes = {"http", "https", "mailto"} if name == "href" else {"http", "https"}
+                if scheme and scheme not in allowed_schemes:
+                    continue
             if name in {"srcdoc", "action", "formaction"}:
                 continue
             if name == "href" and tag == "a":
@@ -146,7 +151,22 @@ def main():
     if not articles:
         raise RuntimeError("Blogger feed returned no articles")
 
-    OUTPUT.write_text(json.dumps(articles, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    serialized = json.dumps(articles, ensure_ascii=False, indent=2) + "\n"
+    if OUTPUT.exists() and OUTPUT.read_text(encoding="utf-8") == serialized:
+        return
+
+    OUTPUT.write_text(serialized, encoding="utf-8")
+    if SITEMAP.exists():
+        sitemap = SITEMAP.read_text(encoding="utf-8")
+        lastmod = datetime.now(timezone.utc).date().isoformat()
+        updated, count = re.subn(
+            r"<lastmod>[^<]*</lastmod>",
+            f"<lastmod>{lastmod}</lastmod>",
+            sitemap,
+            count=1,
+        )
+        if count:
+            SITEMAP.write_text(updated, encoding="utf-8")
 
 
 if __name__ == "__main__":
