@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 700" fill="none">
+  <defs>
+    <filter id="stone-warp" x="-10%" y="-15%" width="120%" height="130%">
+      <feTurbulence type="fractalNoise" baseFrequency=".003 .009" numOctaves="2" seed="17" result="grain"/>
+      <feDisplacementMap in="SourceGraphic" in2="grain" scale="30" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <linearGradient id="warm-vein" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#f0e2bd" stop-opacity=".18"/>
+      <stop offset=".48" stop-color="#d0ae70" stop-opacity=".58"/>
+      <stop offset="1" stop-color="#f4e8c9" stop-opacity=".24"/>
+    </linearGradient>
+    <linearGradient id="cool-vein" x1="0" y1="1" x2="1" y2="0">
+      <stop stop-color="#182b48" stop-opacity=".10"/>
+      <stop offset=".5" stop-color="#8797a8" stop-opacity=".32"/>
+      <stop offset="1" stop-color="#233853" stop-opacity=".12"/>
+    </linearGradient>
+  </defs>
+  <g filter="url(#stone-warp)" stroke-linecap="round" stroke-linejoin="round">
+    <g stroke="url(#warm-vein)">
+      <path stroke-width="9" opacity=".18" d="M-70 570C90 535 132 450 238 462S374 556 492 506 625 354 760 376 917 500 1054 455 1229 286 1362 315 1511 420 1680 337"/>
+      <path stroke-width="3.2" opacity=".7" d="M-70 570C90 535 132 450 238 462S374 556 492 506 625 354 760 376 917 500 1054 455 1229 286 1362 315 1511 420 1680 337"/>
+      <path stroke-width="1.25" opacity=".78" d="M-40 574C118 540 138 461 244 470S379 562 498 512 632 365 766 384 921 507 1060 463 1234 295 1368 324 1517 428 1670 347"/>
+      <path stroke-width="2.4" opacity=".58" d="M160 481C202 432 221 389 200 347S146 286 177 245 260 195 278 143 253 77 310 20"/>
+      <path stroke-width="1.6" opacity=".5" d="M474 515C444 461 429 419 454 379S508 321 493 275 436 224 450 184 496 128 481 86"/>
+      <path stroke-width="2.1" opacity=".56" d="M750 378C724 328 717 279 747 247S820 205 817 157 775 112 798 66 850 27 841 -30"/>
+      <path stroke-width="1.5" opacity=".48" d="M1046 459C1017 407 1009 369 1040 332S1111 290 1113 245 1070 194 1092 153 1140 111 1126 63"/>
+      <path stroke-width="2.3" opacity=".6" d="M1356 318C1323 272 1307 231 1334 192S1400 142 1390 99 1343 58 1360 18 1412 -16 1404 -55"/>
+      <path stroke-width="1.1" opacity=".68" d="M105 544C164 530 197 506 220 475M343 526C379 542 411 545 442 531M584 458C610 423 633 405 666 397M872 400C897 438 925 456 957 463M1154 406C1184 376 1206 350 1221 325M1460 352C1501 373 1540 375 1574 362"/>
+      <path stroke-width="1" opacity=".52" d="M206 354C226 329 242 310 270 299M493 278C516 251 534 234 560 223M817 160C843 137 864 122 889 115M1112 246C1139 222 1159 207 1182 201M1390 101C1419 80 1440 68 1464 64"/>
+    </g>
+    <g stroke="url(#cool-vein)">
+      <path stroke-width="6" opacity=".22" d="M-90 132C70 170 168 260 302 224S520 78 655 125 816 302 954 269 1156 101 1295 143 1500 296 1684 236"/>
+      <path stroke-width="2" opacity=".66" d="M-90 132C70 170 168 260 302 224S520 78 655 125 816 302 954 269 1156 101 1295 143 1500 296 1684 236"/>
+      <path stroke-width="1.15" opacity=".6" d="M-60 125C83 164 176 249 306 215S525 69 660 117 822 294 960 261 1162 94 1300 136 1504 288 1670 229"/>
+      <path stroke-width="1.8" opacity=".55" d="M304 221C277 180 266 143 286 106S338 53 325 14"/>
+      <path stroke-width="1.5" opacity=".5" d="M650 124C622 91 607 57 622 22S669 -20 662 -55"/>
+      <path stroke-width="1.7" opacity=".52" d="M952 269C928 232 914 202 931 169S980 120 971 85"/>
+      <path stroke-width="1.4" opacity=".48" d="M1295 143C1269 107 1259 75 1278 43S1327 -2 1317 -38"/>
+    </g>
+  </g>
+</svg>
