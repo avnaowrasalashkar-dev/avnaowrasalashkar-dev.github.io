@@ -143,8 +143,8 @@
     .marble-surface {
       background-image:
         url("assets/marble-veins.svg"),
-        radial-gradient(ellipse at 14% 18%, rgba(var(--slate-700) / 0.42), transparent 45%),
-        radial-gradient(ellipse at 82% 76%, rgba(var(--bronze-500) / 0.12), transparent 38%),
+        radial-gradient(ellipse at 14% 18%, rgba(var(--slate-700) / 0.52), transparent 48%),
+        radial-gradient(ellipse at 82% 76%, rgba(var(--bronze-500) / 0.18), transparent 42%),
         linear-gradient(118deg, rgba(var(--slate-950) / 0.18), transparent 54%, rgba(var(--slate-700) / 0.14));
       background-position: center, center, center, center;
       background-size: cover;
@@ -153,31 +153,36 @@
     .marble-content {
       background-image:
         url("assets/marble-veins.svg"),
-        radial-gradient(ellipse at 12% 16%, rgba(var(--bronze-400) / 0.09), transparent 38%),
-        radial-gradient(ellipse at 88% 78%, rgba(var(--slate-600) / 0.07), transparent 42%);
+        radial-gradient(ellipse at 12% 16%, rgba(var(--slate-700) / 0.09), transparent 40%),
+        radial-gradient(ellipse at 88% 78%, rgba(var(--bronze-400) / 0.1), transparent 44%);
       background-position: center, center, center;
       background-size: cover;
       background-repeat: no-repeat;
     }
+    .marble-panel,
     .article-marble {
       background-image:
-        radial-gradient(ellipse at 16% 12%, rgba(var(--slate-700) / 0.055), transparent 52%),
+        radial-gradient(ellipse at 16% 12%, rgba(var(--slate-700) / 0.09), transparent 52%),
         url("assets/marble-veins.svg");
       background-size: cover, 190% 150%;
       background-repeat: no-repeat;
     }
-    #articlesList > article:nth-child(3n + 1) {
+    #articlesList > article:nth-child(3n + 1),
+    #booksGrid > article:nth-child(3n + 1) {
       background-position: center, 8% 12%;
     }
-    #articlesList > article:nth-child(3n + 2) {
+    #articlesList > article:nth-child(3n + 2),
+    #booksGrid > article:nth-child(3n + 2) {
       background-position: center, 52% 42%;
     }
-    #articlesList > article:nth-child(3n) {
+    #articlesList > article:nth-child(3n),
+    #booksGrid > article:nth-child(3n) {
       background-position: center, 96% 78%;
     }
+    .dark .marble-panel,
     .dark .article-marble {
       background-image:
-        radial-gradient(ellipse at 16% 12%, rgba(80 145 213 / 0.12), transparent 56%),
+        radial-gradient(ellipse at 16% 12%, rgba(80 145 213 / 0.16), transparent 56%),
         url("assets/marble-veins.svg");
     }
     .card-lift {
@@ -565,7 +570,7 @@
         <p class="text-slatebrand-600 dark:text-[#c7ccd2] text-xs sm:text-sm mt-1.5 max-w-2xl">
           تُحدَّث المقالات هنا <strong class="text-slatebrand-800 dark:text-[#f1efea]">تلقائياً من مدونة «الأشقر نورس» كل بضع ساعات</strong>، مع إمكانية قراءة المقال كاملاً داخل الموقع أو فتحه على المدونة الأصلية.
         </p>
-        <div id="blogSyncStatus" class="inline-flex items-center gap-2 mt-2.5 px-3 py-1 rounded-full text-[11px] font-medium bg-stonebg-card dark:bg-slatebrand-900 border border-stonebg-line dark:border-white/10 text-slatebrand-600 dark:text-[#c7ccd2]">
+        <div id="blogSyncStatus" class="marble-panel inline-flex items-center gap-2 mt-2.5 px-3 py-1 rounded-full text-[11px] font-medium bg-stonebg-card dark:bg-slatebrand-900 border border-stonebg-line dark:border-white/10 text-slatebrand-600 dark:text-[#c7ccd2]">
           <span class="w-2 h-2 rounded-full bg-bronze-500 animate-pulse" aria-hidden="true"></span>
           <span>جاري مزامنة أحدث المقالات تلقائياً من المدونة…</span>
         </div>
@@ -584,7 +589,7 @@
     </div>
 
     <!-- Search & Category Filter Bar -->
-    <div class="rounded-2xl bg-stonebg-card dark:bg-slatebrand-900 border border-stonebg-line dark:border-white/10 p-3.5 mb-5 flex flex-col lg:flex-row gap-3 lg:items-center justify-between">
+    <div class="marble-panel rounded-2xl bg-stonebg-card dark:bg-slatebrand-900 border border-stonebg-line dark:border-white/10 p-3.5 mb-5 flex flex-col lg:flex-row gap-3 lg:items-center justify-between">
       <div class="relative flex-1 max-w-md">
         <label for="articleSearch" class="screen-reader-only">ابحث في عناوين المقالات وملخصاتها ونصوصها</label>
         <input id="articleSearch" type="search" placeholder="ابحث في العناوين والملخصات ونص المقال..."
@@ -618,7 +623,7 @@
     <p id="articleResultsStatus" class="screen-reader-only" role="status" aria-live="polite"></p>
 
     <!-- Soft Harmonized Blogger Callout -->
-    <div class="mt-7 rounded-2xl bg-stonebg-soft dark:bg-slatebrand-900 text-slatebrand-800 dark:text-[#e6e4df] p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border border-stonebg-line dark:border-white/10">
+    <div class="marble-panel mt-7 rounded-2xl bg-stonebg-soft dark:bg-slatebrand-900 text-slatebrand-800 dark:text-[#e6e4df] p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border border-stonebg-line dark:border-white/10">
       <div>
         <h3 class="font-display font-bold text-base sm:text-lg text-slatebrand-800 dark:text-bronze-200">
           تصفّح جميع التدوينات الـ 24 كاملةً على مدونة بلوجر
@@ -652,7 +657,7 @@
       </div>
 
       <!-- Verified Academic IDs Card -->
-      <div class="lg:col-span-5 rounded-2xl bg-stonebg-card dark:bg-slatebrand-900 border border-stonebg-line dark:border-white/10 p-5 sm:p-6">
+      <div class="marble-panel lg:col-span-5 rounded-2xl bg-stonebg-card dark:bg-slatebrand-900 border border-stonebg-line dark:border-white/10 p-5 sm:p-6">
         <h3 class="font-display font-bold text-base sm:text-lg text-slatebrand-800 dark:text-[#f1efea] mb-4 flex items-center gap-2">
           <span class="w-2 h-2 rounded-full bg-bronze-600 dark:bg-bronze-400"></span>
           روابط التوثيق الأكاديمي والرسمي
@@ -660,7 +665,7 @@
 
         <div class="space-y-2 text-sm">
           <a href="https://orcid.org/0009-0003-6318-6500" target="_blank" rel="noopener noreferrer"
-             class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-stonebg-base dark:bg-slatebrand-800/80 hover:border-bronze-600/50 border border-transparent transition-colors">
+             class="marble-panel flex items-center justify-between gap-2 p-2.5 rounded-xl bg-stonebg-base dark:bg-slatebrand-800/80 hover:border-bronze-600/50 border border-transparent transition-colors">
             <span class="font-semibold text-slatebrand-800 dark:text-[#f1efea]">ORCID iD</span>
             <span class="inline-flex items-center text-xs text-bronze-700 dark:text-bronze-200 font-medium">
               <span class="ltr-isolate">0009-0003-6318-6500</span>
@@ -669,7 +674,7 @@
           </a>
 
           <a href="https://scholar.google.com/citations?user=FmMbyoIAAAAJ" target="_blank" rel="noopener noreferrer"
-             class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-stonebg-base dark:bg-slatebrand-800/80 hover:border-bronze-600/50 border border-transparent transition-colors">
+             class="marble-panel flex items-center justify-between gap-2 p-2.5 rounded-xl bg-stonebg-base dark:bg-slatebrand-800/80 hover:border-bronze-600/50 border border-transparent transition-colors">
             <span class="font-semibold text-slatebrand-800 dark:text-[#f1efea]">Google Scholar</span>
             <span class="inline-flex items-center text-xs text-bronze-700 dark:text-bronze-200 font-medium">
               <span>ملف الاستشهادات</span>
@@ -678,7 +683,7 @@
           </a>
 
           <a href="https://www.academia.edu/s/f446ce11fa" target="_blank" rel="noopener noreferrer"
-             class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-stonebg-base dark:bg-slatebrand-800/80 hover:border-bronze-600/50 border border-transparent transition-colors">
+             class="marble-panel flex items-center justify-between gap-2 p-2.5 rounded-xl bg-stonebg-base dark:bg-slatebrand-800/80 hover:border-bronze-600/50 border border-transparent transition-colors">
             <span class="font-semibold text-slatebrand-800 dark:text-[#f1efea]">Academia.edu</span>
             <span class="inline-flex items-center text-xs text-bronze-700 dark:text-bronze-200 font-medium">
               <span>الأوراق والكتب</span>
@@ -687,7 +692,7 @@
           </a>
 
           <a href="https://www.linkedin.com/in/naowras-alashkar/" target="_blank" rel="noopener noreferrer"
-             class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-stonebg-base dark:bg-slatebrand-800/80 hover:border-bronze-600/50 border border-transparent transition-colors">
+             class="marble-panel flex items-center justify-between gap-2 p-2.5 rounded-xl bg-stonebg-base dark:bg-slatebrand-800/80 hover:border-bronze-600/50 border border-transparent transition-colors">
             <span class="font-semibold text-slatebrand-800 dark:text-[#f1efea]">LinkedIn</span>
             <span class="inline-flex items-center text-xs text-bronze-700 dark:text-bronze-200 font-medium">
               <span>الملف المهني</span>
@@ -1092,8 +1097,8 @@
         const filtered = BOOKS.filter(b => currentBookFilter === 'all' || b.category === currentBookFilter);
 
         grid.innerHTML = filtered.map(book => `
-          <article class="card-lift rounded-2xl bg-stonebg-card dark:bg-slatebrand-900 border border-stonebg-line dark:border-white/10 overflow-hidden hover:border-bronze-600/45 hover:shadow-md flex flex-col sm:flex-row">
-            <div class="sm:w-40 md:w-44 shrink-0 p-4 sm:p-0 bg-slatebrand-800/95 flex items-center justify-center">
+          <article class="marble-panel card-lift rounded-2xl bg-stonebg-card dark:bg-slatebrand-900 border border-stonebg-line dark:border-white/10 overflow-hidden hover:border-bronze-600/45 hover:shadow-md flex flex-col sm:flex-row">
+            <div class="marble-surface sm:w-40 md:w-44 shrink-0 p-4 sm:p-0 bg-slatebrand-800/95 flex items-center justify-center">
               <div class="book-cover-frame w-36 sm:w-full sm:h-full sm:rounded-none">
                 <img src="${book.cover}" alt="غلاف ${escapeHtml(book.title)}" width="600" height="800" loading="eager" decoding="async" class="w-full h-full object-cover object-bottom opacity-90" />
                 <div class="book-cover-overlay absolute inset-0 flex flex-col justify-between p-3.5 text-center">
