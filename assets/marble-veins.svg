@@ -1,56 +1,41 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 700" fill="none">
   <defs>
-    <radialGradient id="blue-cloud">
-      <stop stop-color="#527eae" stop-opacity=".38"/>
-      <stop offset="1" stop-color="#17335c" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="blue-vein" x1="0" y1="0" x2="1" y2="1">
-      <stop stop-color="#719bc8" stop-opacity=".18"/>
-      <stop offset=".48" stop-color="#c1d8f0" stop-opacity=".78"/>
-      <stop offset="1" stop-color="#517eaf" stop-opacity=".24"/>
-    </linearGradient>
-    <linearGradient id="gold-vein" x1="0" y1="1" x2="1" y2="0">
-      <stop stop-color="#b58a4e" stop-opacity=".15"/>
-      <stop offset=".52" stop-color="#e0c58e" stop-opacity=".8"/>
-      <stop offset="1" stop-color="#c19a5e" stop-opacity=".22"/>
-    </linearGradient>
-    <filter id="stone-warp" x="-8%" y="-12%" width="116%" height="124%">
-      <feTurbulence type="fractalNoise" baseFrequency=".004 .012" numOctaves="2" seed="29" result="grain"/>
-      <feDisplacementMap in="SourceGraphic" in2="grain" scale="22" xChannelSelector="R" yChannelSelector="G"/>
+    <filter id="stone-warp" x="-10%" y="-15%" width="120%" height="130%">
+      <feTurbulence type="fractalNoise" baseFrequency=".003 .009" numOctaves="2" seed="17" result="grain"/>
+      <feDisplacementMap in="SourceGraphic" in2="grain" scale="30" xChannelSelector="R" yChannelSelector="G"/>
     </filter>
-    <filter id="cloud-soften" x="-20%" y="-30%" width="140%" height="160%">
-      <feGaussianBlur stdDeviation="30"/>
-    </filter>
+    <linearGradient id="warm-vein" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#f0e2bd" stop-opacity=".18"/>
+      <stop offset=".48" stop-color="#d0ae70" stop-opacity=".58"/>
+      <stop offset="1" stop-color="#f4e8c9" stop-opacity=".24"/>
+    </linearGradient>
+    <linearGradient id="cool-vein" x1="0" y1="1" x2="1" y2="0">
+      <stop stop-color="#182b48" stop-opacity=".10"/>
+      <stop offset=".5" stop-color="#8797a8" stop-opacity=".32"/>
+      <stop offset="1" stop-color="#233853" stop-opacity=".12"/>
+    </linearGradient>
   </defs>
-  <g opacity=".7" filter="url(#cloud-soften)">
-    <ellipse cx="225" cy="170" rx="360" ry="180" fill="url(#blue-cloud)"/>
-    <ellipse cx="790" cy="410" rx="420" ry="210" fill="url(#blue-cloud)"/>
-    <ellipse cx="1390" cy="175" rx="330" ry="185" fill="url(#blue-cloud)"/>
-  </g>
   <g filter="url(#stone-warp)" stroke-linecap="round" stroke-linejoin="round">
-    <g stroke="url(#blue-vein)">
-      <path stroke-width="8" opacity=".2" d="M-70 600C74 492 134 520 254 414S397 331 493 366 633 467 741 378 873 208 1013 238 1178 370 1291 290 1466 128 1685 78"/>
-      <path stroke-width="2.8" opacity=".82" d="M-70 600C74 492 134 520 254 414S397 331 493 366 633 467 741 378 873 208 1013 238 1178 370 1291 290 1466 128 1685 78"/>
-      <path stroke-width="1.1" opacity=".72" d="M-38 616C87 508 151 533 267 428S402 348 501 380 639 481 751 392 880 222 1020 251 1185 382 1302 304 1475 144 1666 96"/>
-      <path stroke-width="2.2" opacity=".7" d="M253 414C225 360 199 321 220 275S298 216 284 162 226 108 245 54 297 12 286 -40"/>
-      <path stroke-width="1.6" opacity=".68" d="M493 366C466 323 446 282 469 243S533 190 523 147 472 103 493 58 535 19 526 -25"/>
-      <path stroke-width="2" opacity=".7" d="M741 378C704 331 687 284 716 240S788 186 772 139 719 93 742 47 792 4 779 -35"/>
-      <path stroke-width="1.5" opacity=".65" d="M1013 238C980 194 966 151 994 112S1059 65 1048 21 999 -24 1015 -65"/>
-      <path stroke-width="2.1" opacity=".75" d="M1291 290C1253 248 1234 208 1263 166S1338 112 1322 65 1272 22 1290 -23"/>
-      <path stroke-width="1.3" opacity=".62" d="M152 496C174 460 197 437 231 424M351 341C378 350 402 363 422 383M594 417C621 412 649 397 670 378M852 250C875 258 897 276 914 298M1115 306C1143 311 1167 306 1190 291M1397 190C1421 176 1446 155 1464 133"/>
-      <path stroke-width="1" opacity=".6" d="M211 277L178 245 166 211M284 162L318 139 334 105M469 243L438 216 427 181M523 147L552 122 563 87M716 240L680 214 667 179M772 139L806 117 818 83M994 112L962 86 949 53M1048 21L1080 -4 1091 -37M1263 166L1228 139 1215 106M1322 65L1354 40 1363 4"/>
+    <g stroke="url(#warm-vein)">
+      <path stroke-width="9" opacity=".18" d="M-70 570C90 535 132 450 238 462S374 556 492 506 625 354 760 376 917 500 1054 455 1229 286 1362 315 1511 420 1680 337"/>
+      <path stroke-width="3.2" opacity=".7" d="M-70 570C90 535 132 450 238 462S374 556 492 506 625 354 760 376 917 500 1054 455 1229 286 1362 315 1511 420 1680 337"/>
+      <path stroke-width="1.25" opacity=".78" d="M-40 574C118 540 138 461 244 470S379 562 498 512 632 365 766 384 921 507 1060 463 1234 295 1368 324 1517 428 1670 347"/>
+      <path stroke-width="2.4" opacity=".58" d="M160 481C202 432 221 389 200 347S146 286 177 245 260 195 278 143 253 77 310 20"/>
+      <path stroke-width="1.6" opacity=".5" d="M474 515C444 461 429 419 454 379S508 321 493 275 436 224 450 184 496 128 481 86"/>
+      <path stroke-width="2.1" opacity=".56" d="M750 378C724 328 717 279 747 247S820 205 817 157 775 112 798 66 850 27 841 -30"/>
+      <path stroke-width="1.5" opacity=".48" d="M1046 459C1017 407 1009 369 1040 332S1111 290 1113 245 1070 194 1092 153 1140 111 1126 63"/>
+      <path stroke-width="2.3" opacity=".6" d="M1356 318C1323 272 1307 231 1334 192S1400 142 1390 99 1343 58 1360 18 1412 -16 1404 -55"/>
+      <path stroke-width="1.1" opacity=".68" d="M105 544C164 530 197 506 220 475M343 526C379 542 411 545 442 531M584 458C610 423 633 405 666 397M872 400C897 438 925 456 957 463M1154 406C1184 376 1206 350 1221 325M1460 352C1501 373 1540 375 1574 362"/>
+      <path stroke-width="1" opacity=".52" d="M206 354C226 329 242 310 270 299M493 278C516 251 534 234 560 223M817 160C843 137 864 122 889 115M1112 246C1139 222 1159 207 1182 201M1390 101C1419 80 1440 68 1464 64"/>
     </g>
-    <g stroke="url(#gold-vein)">
-      <path stroke-width="2.2" opacity=".72" d="M-40 180C131 226 214 294 339 270S553 139 662 168 837 302 957 285 1125 171 1245 186 1450 306 1642 241"/>
-      <path stroke-width="1.1" opacity=".75" d="M-22 190C140 237 225 304 346 280S558 151 669 179 844 313 965 297 1132 184 1252 199 1453 316 1628 253"/>
-      <path stroke-width="1.4" opacity=".68" d="M339 270C316 232 306 195 325 159S380 110 367 70 328 38 344 3M662 168C636 137 621 101 641 68S689 26 680 -14M957 285C930 252 918 221 938 186S988 144 979 106M1245 186C1218 153 1208 120 1227 88S1272 47 1264 9"/>
+    <g stroke="url(#cool-vein)">
+      <path stroke-width="6" opacity=".22" d="M-90 132C70 170 168 260 302 224S520 78 655 125 816 302 954 269 1156 101 1295 143 1500 296 1684 236"/>
+      <path stroke-width="2" opacity=".66" d="M-90 132C70 170 168 260 302 224S520 78 655 125 816 302 954 269 1156 101 1295 143 1500 296 1684 236"/>
+      <path stroke-width="1.15" opacity=".6" d="M-60 125C83 164 176 249 306 215S525 69 660 117 822 294 960 261 1162 94 1300 136 1504 288 1670 229"/>
+      <path stroke-width="1.8" opacity=".55" d="M304 221C277 180 266 143 286 106S338 53 325 14"/>
+      <path stroke-width="1.5" opacity=".5" d="M650 124C622 91 607 57 622 22S669 -20 662 -55"/>
+      <path stroke-width="1.7" opacity=".52" d="M952 269C928 232 914 202 931 169S980 120 971 85"/>
+      <path stroke-width="1.4" opacity=".48" d="M1295 143C1269 107 1259 75 1278 43S1327 -2 1317 -38"/>
     </g>
-  </g>
-  <g fill="#d9bd83">
-    <circle cx="112" cy="120" r="2.4" opacity=".64"/><circle cx="151" cy="147" r="1.4" opacity=".46"/>
-    <circle cx="1238" cy="90" r="2.1" opacity=".6"/><circle cx="1280" cy="118" r="1.3" opacity=".48"/>
-    <circle cx="1434" cy="466" r="2.6" opacity=".58"/><circle cx="1470" cy="438" r="1.5" opacity=".54"/>
-    <circle cx="884" cy="530" r="2" opacity=".52"/><circle cx="920" cy="552" r="1.2" opacity=".42"/>
-    <circle cx="540" cy="85" r="1.9" opacity=".5"/><circle cx="578" cy="106" r="1.2" opacity=".42"/>
   </g>
 </svg>
