@@ -152,37 +152,42 @@
     }
     .marble-content {
       background-image:
+        linear-gradient(rgba(var(--stone-base) / 0.9), rgba(var(--stone-base) / 0.9)),
         url("assets/marble-veins.svg"),
         radial-gradient(ellipse at 12% 16%, rgba(var(--slate-700) / 0.09), transparent 40%),
         radial-gradient(ellipse at 88% 78%, rgba(var(--bronze-400) / 0.1), transparent 44%);
-      background-position: center, center, center;
+      background-position: center, center, center, center;
       background-size: cover;
       background-repeat: no-repeat;
     }
-    .marble-panel,
-    .article-marble {
+    .marble-panel {
       background-image:
-        radial-gradient(ellipse at 16% 12%, rgba(var(--slate-700) / 0.09), transparent 52%),
+        linear-gradient(rgba(var(--stone-card) / 0.9), rgba(var(--stone-card) / 0.9)),
+        radial-gradient(ellipse at 16% 12%, rgba(var(--slate-700) / 0.06), transparent 52%),
         url("assets/marble-veins.svg");
-      background-size: cover, 190% 150%;
+      background-size: cover, cover, 190% 150%;
       background-repeat: no-repeat;
     }
-    #articlesList > article:nth-child(3n + 1),
     #booksGrid > article:nth-child(3n + 1) {
-      background-position: center, 8% 12%;
+      background-position: center, center, 8% 12%;
     }
-    #articlesList > article:nth-child(3n + 2),
     #booksGrid > article:nth-child(3n + 2) {
-      background-position: center, 52% 42%;
+      background-position: center, center, 52% 42%;
     }
-    #articlesList > article:nth-child(3n),
     #booksGrid > article:nth-child(3n) {
-      background-position: center, 96% 78%;
+      background-position: center, center, 96% 78%;
     }
-    .dark .marble-panel,
-    .dark .article-marble {
+    .dark .marble-content {
       background-image:
-        radial-gradient(ellipse at 16% 12%, rgba(80 145 213 / 0.16), transparent 56%),
+        linear-gradient(rgba(var(--slate-950) / 0.88), rgba(var(--slate-950) / 0.88)),
+        url("assets/marble-veins.svg"),
+        radial-gradient(ellipse at 12% 16%, rgba(80 145 213 / 0.1), transparent 40%),
+        radial-gradient(ellipse at 88% 78%, rgba(var(--bronze-400) / 0.08), transparent 44%);
+    }
+    .dark .marble-panel {
+      background-image:
+        linear-gradient(rgba(var(--slate-900) / 0.9), rgba(var(--slate-900) / 0.9)),
+        radial-gradient(ellipse at 16% 12%, rgba(80 145 213 / 0.08), transparent 56%),
         url("assets/marble-veins.svg");
     }
     .card-lift {
@@ -1463,7 +1468,7 @@
           const hasReader = Boolean(art.contentHtml);
           const articleUrl = safeHttpUrl(art.url);
           return `
-            <article class="article-marble card-lift rounded-2xl bg-stonebg-card dark:bg-slatebrand-900 border border-stonebg-line dark:border-white/10 p-5 hover:border-bronze-600/45 flex flex-col justify-between">
+            <article class="card-lift rounded-2xl bg-stonebg-card dark:bg-slatebrand-900 border border-stonebg-line dark:border-white/10 p-5 hover:border-bronze-600/45 flex flex-col justify-between">
               <div>
                 <div class="flex items-center justify-between gap-2 mb-2">
                   <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-bronze-100 dark:bg-[#322b20] text-bronze-700 dark:text-bronze-200 border border-bronze-200 dark:border-[#4c402f]">
