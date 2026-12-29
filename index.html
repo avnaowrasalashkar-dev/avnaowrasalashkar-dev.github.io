@@ -150,6 +150,37 @@
       background-size: cover;
       background-repeat: no-repeat;
     }
+    .header-marble {
+      isolation: isolate;
+    }
+    .header-marble::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      background-image: url("assets/header-marble.jpg");
+      background-position: center 48%;
+      background-size: cover;
+      opacity: 0.72;
+    }
+    .header-marble::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: linear-gradient(90deg, rgba(var(--slate-950) / 0.82), rgba(var(--slate-900) / 0.62));
+    }
+    :root.forest-copper .header-marble::before {
+      filter: hue-rotate(42deg) saturate(0.82) brightness(1.04);
+      opacity: 0.78;
+    }
+    :root.forest-copper .header-marble::after {
+      background: linear-gradient(90deg, rgba(var(--slate-950) / 0.82), rgba(var(--slate-900) / 0.58));
+    }
+    .header-marble > * {
+      position: relative;
+      z-index: 1;
+    }
     .marble-content {
       background-image:
         url("assets/marble-veins.svg"),
@@ -368,7 +399,7 @@
   <a class="skip-link" href="#main-content">تجاوز إلى المحتوى</a>
 
   <!-- Top Navigation (Calm Muted Slate-Navy) -->
-  <header class="marble-surface sticky top-0 z-40 bg-slatebrand-800/95 dark:bg-slatebrand-950/95 backdrop-blur-md border-b border-bronze-500/25">
+  <header class="header-marble sticky top-0 z-40 bg-slatebrand-800/95 dark:bg-slatebrand-950/95 backdrop-blur-md border-b border-bronze-500/25">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-4">
       <a href="#top" class="flex items-center gap-2.5 shrink-0 group">
         <img src="assets/logo.webp" alt="شعار الأشقر نورس" class="w-9 h-9 rounded-full object-cover border border-bronze-400/60 shrink-0" width="36" height="36" loading="eager" decoding="async" />
@@ -686,7 +717,7 @@
   </main>
 
   <!-- Contact & Footer (Clean, Balanced Muted Slate-Navy) -->
-  <footer id="contact" class="marble-surface bg-slatebrand-800 dark:bg-slatebrand-950 text-[#e6e8eb] border-t border-bronze-500/25">
+  <footer id="contact" class="header-marble relative bg-slatebrand-800 dark:bg-slatebrand-950 text-[#e6e8eb] border-t border-bronze-500/25">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12">
       <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-8">
         <div class="max-w-xl space-y-2.5">
