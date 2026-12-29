@@ -142,36 +142,22 @@
     }
     .header-marble {
       isolation: isolate;
-    }
-    .header-marble::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      z-index: 0;
-      pointer-events: none;
-      background-image: url("assets/header-marble.jpg");
+      background-color: rgb(var(--slate-900));
+      background-image:
+        linear-gradient(90deg, rgba(var(--slate-950) / 0.82), rgba(var(--slate-900) / 0.62)),
+        url("assets/header-marble.jpg");
       background-position: center 48%;
       background-size: cover;
-      opacity: 0.72;
+      background-repeat: no-repeat;
     }
-    .header-marble::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      z-index: 1;
-      pointer-events: none;
-      background: linear-gradient(90deg, rgba(var(--slate-950) / 0.82), rgba(var(--slate-900) / 0.62));
-    }
-    :root.forest-copper .header-marble::before {
-      filter: hue-rotate(42deg) saturate(0.82) brightness(1.04);
-      opacity: 0.78;
-    }
-    :root.forest-copper .header-marble::after {
-      background: linear-gradient(90deg, rgba(var(--slate-950) / 0.82), rgba(var(--slate-900) / 0.58));
-    }
-    .header-marble > * {
-      position: relative;
-      z-index: 2;
+    :root.forest-copper .header-marble {
+      background-color: rgb(var(--slate-900));
+      background-image:
+        linear-gradient(90deg, rgba(var(--slate-950) / 0.82), rgba(var(--slate-900) / 0.58)),
+        url("assets/header-marble.jpg");
+      background-position: center 48%;
+      background-size: cover;
+      background-repeat: no-repeat;
     }
     .card-lift {
       transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
