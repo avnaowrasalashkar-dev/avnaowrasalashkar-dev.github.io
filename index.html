@@ -8,10 +8,11 @@
     (function () {
       try {
         const saved = localStorage.getItem('naowras_site_palette_v2');
-        const legacy = localStorage.getItem('naowras_site_palette_v1');
-        const palette = saved || (legacy === 'burgundy' ? 'navy-gold' : 'current');
-        if (palette === 'navy-gold') {
-          document.documentElement.classList.add('navy-gold');
+        const palette = saved === 'current'
+          ? 'forest-copper'
+          : (saved || 'navy-gold');
+        if (palette === 'forest-copper') {
+          document.documentElement.classList.add('forest-copper');
         }
       } catch (e) {
         // Keep the current palette if storage is unavailable.
@@ -71,23 +72,6 @@
 
   <style>
     :root {
-      --slate-950: 22 32 43;
-      --slate-900: 30 43 58;
-      --slate-800: 36 52 71;
-      --slate-700: 49 69 92;
-      --slate-600: 69 81 96;
-      --stone-base: 241 240 236;
-      --stone-card: 250 249 247;
-      --stone-soft: 232 230 224;
-      --stone-line: 219 216 208;
-      --bronze-700: 115 87 48;
-      --bronze-600: 140 109 63;
-      --bronze-500: 163 130 82;
-      --bronze-400: 191 160 113;
-      --bronze-200: 229 216 194;
-      --bronze-100: 240 233 221;
-    }
-    :root.navy-gold {
       --slate-950: 12 20 34;
       --slate-900: 20 34 58;
       --slate-800: 31 54 92;
@@ -103,6 +87,23 @@
       --bronze-400: 198 169 112;
       --bronze-200: 230 212 169;
       --bronze-100: 240 232 211;
+    }
+    :root.forest-copper {
+      --slate-950: 17 31 28;
+      --slate-900: 24 48 41;
+      --slate-800: 30 67 55;
+      --slate-700: 44 87 70;
+      --slate-600: 73 105 85;
+      --stone-base: 245 243 234;
+      --stone-card: 252 250 244;
+      --stone-soft: 235 231 218;
+      --stone-line: 218 212 195;
+      --bronze-700: 117 67 43;
+      --bronze-600: 151 85 51;
+      --bronze-500: 184 112 72;
+      --bronze-400: 207 143 99;
+      --bronze-200: 235 204 178;
+      --bronze-100: 246 230 211;
     }
     body {
       font-family: Tahoma, Arial, sans-serif;
@@ -120,23 +121,23 @@
       aspect-ratio: 3 / 4;
       overflow: hidden;
       border-radius: 0.65rem;
-      background-color: #243447;
+      background-color: rgb(var(--slate-800));
       box-shadow: 0 12px 24px -12px rgba(22, 32, 43, 0.35);
     }
     .book-cover-overlay {
       background: linear-gradient(
         180deg,
-        rgba(26, 39, 54, 0.72) 0%,
-        rgba(36, 52, 71, 0.32) 48%,
-        rgba(26, 39, 54, 0.78) 100%
+        rgba(var(--slate-900) / 0.72) 0%,
+        rgba(var(--slate-800) / 0.32) 48%,
+        rgba(var(--slate-900) / 0.78) 100%
       );
     }
     .hero-scrim {
       background: linear-gradient(
         180deg,
-        rgba(30, 43, 58, 0.84) 0%,
-        rgba(36, 52, 71, 0.80) 60%,
-        rgba(36, 52, 71, 0.92) 100%
+        rgba(var(--slate-900) / 0.84) 0%,
+        rgba(var(--slate-800) / 0.80) 60%,
+        rgba(var(--slate-800) / 0.92) 100%
       );
     }
     .card-lift {
@@ -154,14 +155,14 @@
       }
     }
     .tab-btn[aria-pressed="true"] {
-      background-color: #243447;
+      background-color: rgb(var(--slate-800));
       color: #f6f3ee;
-      border-color: #243447;
+      border-color: rgb(var(--slate-800));
     }
     .dark .tab-btn[aria-pressed="true"] {
-      background-color: #a38252;
-      color: #16202b;
-      border-color: #a38252;
+      background-color: rgb(var(--bronze-500));
+      color: rgb(var(--slate-950));
+      border-color: rgb(var(--bronze-500));
     }
     .ltr-isolate {
       direction: ltr;
@@ -185,7 +186,7 @@
       margin-top: 1.5rem;
       margin-bottom: 0.65rem;
       line-height: 1.45;
-      color: #243447;
+      color: rgb(var(--slate-800));
     }
     .dark .reader-prose h1, .dark .reader-prose h2, .dark .reader-prose h3, .dark .reader-prose h4 {
       color: #f1efea;
@@ -319,7 +320,7 @@
       padding: 0.75rem 1rem;
       border-radius: 0.75rem;
       color: #f5f3ee;
-      background: #243447;
+      background: rgb(var(--slate-800));
       transform: translateY(-180%);
       transition: transform 0.15s ease;
     }
@@ -375,11 +376,11 @@
       </nav>
 
       <div class="flex items-center gap-2">
-        <button id="paletteToggle" type="button" aria-label="العودة إلى الألوان الحالية"
-                title="العودة إلى الألوان الحالية"
+        <button id="paletteToggle" type="button" aria-label="تطبيق الألوان الزمردية والعاجية والنحاسية"
+                title="تطبيق الألوان الزمردية والعاجية والنحاسية"
                 class="h-8 px-2.5 rounded-lg border border-white/15 hover:border-bronze-400/70 text-bronze-200 text-[11px] font-semibold flex items-center gap-1.5 transition-colors">
-          <span id="paletteSwatch" class="w-3 h-3 rounded-full bg-[#243447] border border-white/20"></span>
-          <span id="paletteLabel" class="hidden sm:inline">الألوان الحالية</span>
+          <span id="paletteSwatch" class="w-3 h-3 rounded-full bg-slatebrand-800 border border-white/20"></span>
+          <span id="paletteLabel" class="hidden sm:inline">الأزرق العميق والذهبي</span>
         </button>
 
         <button id="themeToggle" type="button" aria-label="تبديل الوضع الليلي والنهاري"
@@ -1531,33 +1532,29 @@
         const root = document.documentElement;
         const label = document.getElementById('paletteLabel');
         const button = document.getElementById('paletteToggle');
-        const swatch = document.getElementById('paletteSwatch');
-        const isNavyGold = palette === 'navy-gold';
-        root.classList.toggle('navy-gold', isNavyGold);
-        root.dataset.palette = isNavyGold ? 'navy-gold' : 'current';
-        if (label) label.textContent = isNavyGold ? 'الأزرق والذهبي' : 'الألوان الأساسية';
-        if (swatch) {
-          swatch.classList.toggle('bg-[#1f365c]', isNavyGold);
-          swatch.classList.toggle('bg-[#243447]', !isNavyGold);
-        }
+        const isForestCopper = palette === 'forest-copper';
+        root.classList.toggle('forest-copper', isForestCopper);
+        root.dataset.palette = isForestCopper ? 'forest-copper' : 'navy-gold';
+        if (label) label.textContent = isForestCopper ? 'الزمردي والعاجي والنحاسي' : 'الأزرق العميق والذهبي';
         if (button) {
-          button.setAttribute('aria-label', isNavyGold ? 'العودة إلى الألوان الأساسية' : 'تطبيق الأزرق العميق والذهبي النحاسي');
-          button.setAttribute('title', isNavyGold ? 'العودة إلى الألوان الأساسية' : 'تطبيق الأزرق العميق والذهبي النحاسي');
+          button.setAttribute('aria-label', isForestCopper ? 'العودة إلى الأزرق العميق والذهبي' : 'تطبيق الألوان الزمردية والعاجية والنحاسية');
+          button.setAttribute('title', isForestCopper ? 'العودة إلى الأزرق العميق والذهبي' : 'تطبيق الألوان الزمردية والعاجية والنحاسية');
         }
       }
 
-      let savedPalette = 'current';
+      let savedPalette = 'navy-gold';
       try {
-        savedPalette = localStorage.getItem(STORAGE_KEY_PALETTE) || 'current';
-        if (!['navy-gold', 'current'].includes(savedPalette)) savedPalette = 'current';
+        const storedPalette = localStorage.getItem(STORAGE_KEY_PALETTE);
+        savedPalette = storedPalette === 'current' ? 'forest-copper' : (storedPalette || 'navy-gold');
+        if (!['navy-gold', 'forest-copper'].includes(savedPalette)) savedPalette = 'navy-gold';
       } catch (e) {
-        savedPalette = 'current';
+        savedPalette = 'navy-gold';
       }
       applyPalette(savedPalette);
 
       document.getElementById('paletteToggle').addEventListener('click', () => {
-        const isNavyGold = document.documentElement.classList.contains('navy-gold');
-        const next = isNavyGold ? 'current' : 'navy-gold';
+        const isForestCopper = document.documentElement.classList.contains('forest-copper');
+        const next = isForestCopper ? 'navy-gold' : 'forest-copper';
         applyPalette(next);
         try {
           localStorage.setItem(STORAGE_KEY_PALETTE, next);
