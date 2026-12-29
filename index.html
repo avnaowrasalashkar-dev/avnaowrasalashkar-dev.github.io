@@ -159,6 +159,27 @@
       background-size: cover;
       background-repeat: no-repeat;
     }
+    .article-marble {
+      background-image:
+        radial-gradient(ellipse at 16% 12%, rgba(var(--slate-700) / 0.055), transparent 52%),
+        url("assets/marble-veins.svg");
+      background-size: cover, 190% 150%;
+      background-repeat: no-repeat;
+    }
+    #articlesList > article:nth-child(3n + 1) {
+      background-position: center, 8% 12%;
+    }
+    #articlesList > article:nth-child(3n + 2) {
+      background-position: center, 52% 42%;
+    }
+    #articlesList > article:nth-child(3n) {
+      background-position: center, 96% 78%;
+    }
+    .dark .article-marble {
+      background-image:
+        radial-gradient(ellipse at 16% 12%, rgba(80 145 213 / 0.12), transparent 56%),
+        url("assets/marble-veins.svg");
+    }
     .card-lift {
       transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
     }
@@ -1437,7 +1458,7 @@
           const hasReader = Boolean(art.contentHtml);
           const articleUrl = safeHttpUrl(art.url);
           return `
-            <article class="card-lift rounded-2xl bg-stonebg-card dark:bg-slatebrand-900 border border-stonebg-line dark:border-white/10 p-5 hover:border-bronze-600/45 flex flex-col justify-between">
+            <article class="article-marble card-lift rounded-2xl bg-stonebg-card dark:bg-slatebrand-900 border border-stonebg-line dark:border-white/10 p-5 hover:border-bronze-600/45 flex flex-col justify-between">
               <div>
                 <div class="flex items-center justify-between gap-2 mb-2">
                   <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-bronze-100 dark:bg-[#322b20] text-bronze-700 dark:text-bronze-200 border border-bronze-200 dark:border-[#4c402f]">
