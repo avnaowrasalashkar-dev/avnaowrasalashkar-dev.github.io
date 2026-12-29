@@ -142,22 +142,33 @@
     }
     .header-marble {
       isolation: isolate;
+      position: relative;
+      overflow: hidden;
       background-color: rgb(var(--slate-900));
-      background-image:
-        linear-gradient(90deg, rgba(var(--slate-950) / 0.82), rgba(var(--slate-900) / 0.62)),
-        url("assets/header-marble.jpg");
-      background-position: center 48%;
-      background-size: cover;
-      background-repeat: no-repeat;
     }
-    :root.forest-copper .header-marble {
-      background-color: rgb(var(--slate-900));
-      background-image:
-        linear-gradient(90deg, rgba(var(--slate-950) / 0.82), rgba(var(--slate-900) / 0.58)),
-        url("assets/header-marble.jpg");
-      background-position: center 48%;
-      background-size: cover;
-      background-repeat: no-repeat;
+    .header-marble .marble-photo,
+    .header-marble .marble-overlay {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    .header-marble .marble-photo {
+      z-index: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 48%;
+    }
+    .header-marble .marble-overlay {
+      z-index: 1;
+      background: linear-gradient(90deg, rgba(var(--slate-950) / 0.82), rgba(var(--slate-900) / 0.62));
+    }
+    :root.forest-copper .header-marble .marble-overlay {
+      background: linear-gradient(90deg, rgba(var(--slate-950) / 0.82), rgba(var(--slate-900) / 0.58));
+    }
+    .header-marble > :not(.marble-photo):not(.marble-overlay) {
+      position: relative;
+      z-index: 2;
     }
     .card-lift {
       transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
@@ -369,6 +380,8 @@
 
   <!-- Top Navigation (Calm Muted Slate-Navy) -->
   <header class="header-marble sticky top-0 z-40 backdrop-blur-md border-b border-bronze-500/25">
+    <img class="marble-photo" src="assets/header-marble.jpg?v=4" alt="" aria-hidden="true" width="520" height="260" fetchpriority="high" decoding="async" />
+    <div class="marble-overlay" aria-hidden="true"></div>
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-4">
       <a href="#top" class="flex items-center gap-2.5 shrink-0 group">
         <img src="assets/logo.webp" alt="شعار الأشقر نورس" class="w-9 h-9 rounded-full object-cover border border-bronze-400/60 shrink-0" width="36" height="36" loading="eager" decoding="async" />
@@ -687,6 +700,8 @@
 
   <!-- Contact & Footer (Clean, Balanced Muted Slate-Navy) -->
   <footer id="contact" class="header-marble relative text-[#e6e8eb] border-t border-bronze-500/25">
+    <img class="marble-photo" src="assets/header-marble.jpg?v=4" alt="" aria-hidden="true" width="520" height="260" loading="lazy" decoding="async" />
+    <div class="marble-overlay" aria-hidden="true"></div>
     <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12">
       <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-8">
         <div class="max-w-xl space-y-2.5">
