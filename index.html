@@ -1553,9 +1553,9 @@
         }
       }
 
-      let savedTheme = 'dark';
+      let savedTheme = 'light';
       try {
-        savedTheme = localStorage.getItem(STORAGE_KEY_THEME) || 'dark';
+        savedTheme = localStorage.getItem(STORAGE_KEY_THEME) || 'light';
       } catch (e) {
         savedTheme = 'light';
       }
