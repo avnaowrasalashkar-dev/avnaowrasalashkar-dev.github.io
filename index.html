@@ -1453,9 +1453,17 @@
           const isCustom = String(art.id || '').startsWith('custom-');
           const hasReader = Boolean(art.contentHtml);
           const articleUrl = safeHttpUrl(art.url);
+          const articleImage = safeHttpUrl(art.thumbnail) || 'og-image.jpg';
+          const articleImageHtml = `<img src="${escapeHtml(articleImage)}" alt="${escapeHtml(art.title)}" width="640" height="360" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='og-image.jpg'" class="w-full aspect-[16/9] object-cover" />`;
+          const articleImageLink = hasReader
+            ? `<button type="button" data-read-idx="${idx}" class="read-art-btn block w-full mb-3 rounded-xl overflow-hidden bg-slatebrand-800/10 dark:bg-white/5 text-right">${articleImageHtml}</button>`
+            : articleUrl
+              ? `<a href="${escapeHtml(articleUrl)}" target="_blank" rel="noopener noreferrer" class="block w-full mb-3 rounded-xl overflow-hidden bg-slatebrand-800/10 dark:bg-white/5">${articleImageHtml}</a>`
+              : `<div class="block w-full mb-3 rounded-xl overflow-hidden bg-slatebrand-800/10 dark:bg-white/5">${articleImageHtml}</div>`;
           return `
             <article class="card-lift rounded-2xl bg-stonebg-card dark:bg-slatebrand-900 border border-stonebg-line dark:border-white/10 p-5 hover:border-bronze-600/45 flex flex-col justify-between">
               <div>
+                ${articleImageLink}
                 <div class="flex items-center justify-between gap-2 mb-2">
                   <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-bronze-100 dark:bg-[#322b20] text-bronze-700 dark:text-bronze-200 border border-bronze-200 dark:border-[#4c402f]">
                     ${escapeHtml(art.category || 'مقال')}

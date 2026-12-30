@@ -98,6 +98,22 @@ def sanitize_html(raw):
     return "".join(parser.parts)
 
 
+def extract_thumbnail(entry, content):
+    media_thumbnail = entry.get("media$thumbnail")
+    if isinstance(media_thumbnail, dict):
+        thumbnail_url = media_thumbnail.get("url", "").strip()
+        if urlsplit(thumbnail_url).scheme.lower() in {"http", "https"}:
+            return thumbnail_url
+
+    match = re.search(r'<img[^>]+src=["\']([^"\']+)["\']', content, re.IGNORECASE)
+    if match:
+        thumbnail_url = match.group(1).strip()
+        if urlsplit(thumbnail_url).scheme.lower() in {"http", "https"}:
+            return thumbnail_url
+
+    return ""
+
+
 def arabic_date(iso):
     if not iso:
         return ""
@@ -129,6 +145,7 @@ def main():
     for index, entry in enumerate(entries):
         content = entry.get("content", {}).get("$t") or entry.get("summary", {}).get("$t") or ""
         text = strip_html(content)
+        thumbnail = extract_thumbnail(entry, content)
         alternate = next(
             (link.get("href") for link in entry.get("link", []) if link.get("rel") == "alternate"),
             "https://alashkarnaowras.blogspot.com/",
@@ -144,6 +161,7 @@ def main():
             "date": arabic_date(published),
             "published": published,
             "summary": text[:155].rstrip() + ("…" if len(text) > 155 else ""),
+            "thumbnail": thumbnail,
             "contentHtml": sanitize_html(content),
             "url": alternate,
         })
