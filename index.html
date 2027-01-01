@@ -1318,6 +1318,24 @@
         }
       }
 
+      function upgradeBloggerImageUrl(value) {
+        const url = safeHttpUrl(value);
+        if (!url) return '';
+        try {
+          const parsed = new URL(url);
+          if (!['blogger.googleusercontent.com', 'lh3.googleusercontent.com'].includes(parsed.hostname)) {
+            return url;
+          }
+          parsed.pathname = parsed.pathname.replace(
+            /\/(?:s\d+(?:-[A-Za-z0-9]+)*|w\d+-h\d+(?:-[A-Za-z0-9]+)*)(?=\/)/,
+            '/s1600'
+          );
+          return parsed.href;
+        } catch (e) {
+          return url;
+        }
+      }
+
       function stripHtmlText(rawHtml) {
         const tmp = document.createElement('div');
         tmp.innerHTML = rawHtml || '';
@@ -1464,7 +1482,7 @@
           const isCustom = String(art.id || '').startsWith('custom-');
           const hasReader = Boolean(art.contentHtml);
           const articleUrl = safeHttpUrl(art.url);
-          const articleImage = safeHttpUrl(art.thumbnail) || 'og-image.jpg';
+          const articleImage = upgradeBloggerImageUrl(art.thumbnail) || 'og-image.jpg';
           const articleImageHtml = `<img src="${escapeHtml(articleImage)}" alt="${escapeHtml(art.title)}" width="640" height="360" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='og-image.jpg'" class="w-full aspect-[16/9] object-cover" />`;
           const articleImageLink = hasReader
             ? `<button type="button" data-read-idx="${idx}" class="read-art-btn block w-full mb-3 rounded-xl overflow-hidden bg-slatebrand-800/10 dark:bg-white/5 text-right">${articleImageHtml}</button>`

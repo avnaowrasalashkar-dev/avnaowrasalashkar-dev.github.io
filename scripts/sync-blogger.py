@@ -103,15 +103,28 @@ def extract_thumbnail(entry, content):
     if isinstance(media_thumbnail, dict):
         thumbnail_url = media_thumbnail.get("url", "").strip()
         if urlsplit(thumbnail_url).scheme.lower() in {"http", "https"}:
-            return thumbnail_url
+            return upgrade_blogger_image_url(thumbnail_url)
 
     match = re.search(r'<img[^>]+src=["\']([^"\']+)["\']', content, re.IGNORECASE)
     if match:
         thumbnail_url = match.group(1).strip()
         if urlsplit(thumbnail_url).scheme.lower() in {"http", "https"}:
-            return thumbnail_url
+            return upgrade_blogger_image_url(thumbnail_url)
 
     return ""
+
+
+def upgrade_blogger_image_url(url):
+    parsed = urlsplit(url)
+    if parsed.hostname not in {"blogger.googleusercontent.com", "lh3.googleusercontent.com"}:
+        return url
+
+    path = re.sub(
+        r"/(?:s\d+(?:-[A-Za-z0-9]+)*|w\d+-h\d+(?:-[A-Za-z0-9]+)*)(?=/)",
+        "/s1600",
+        parsed.path,
+    )
+    return parsed._replace(path=path).geturl()
 
 
 def arabic_date(iso):
