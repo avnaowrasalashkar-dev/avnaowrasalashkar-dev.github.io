@@ -323,10 +323,13 @@
     }
     .card-lift {
       position: relative;
+      border-width: 2px;
+      border-color: rgba(var(--bronze-600), 0.46);
       box-shadow: 0 24px 42px -20px rgba(22, 32, 43, 0.56),
                   0 10px 20px -12px rgba(22, 32, 43, 0.28),
-                  0 1px 0 rgba(255, 255, 255, 0.92) inset,
-                  0 -1px 0 rgba(140, 109, 63, 0.18) inset;
+                  0 1px 0 rgba(255, 255, 255, 0.96) inset,
+                  0 -2px 0 rgba(140, 109, 63, 0.22) inset,
+                  0 0 0 1px rgba(255, 255, 255, 0.56);
       transform-style: preserve-3d;
       transform: perspective(1200px) translateY(-3px) rotateX(0.6deg);
       transition: transform 0.32s cubic-bezier(0.2, 0.8, 0.2, 1),
@@ -349,11 +352,13 @@
     @media (hover: hover) and (prefers-reduced-motion: no-preference) {
       .card-lift:hover,
       .card-lift:focus-within {
+        border-color: rgba(var(--bronze-600), 0.78);
         transform: perspective(1000px) translateY(-12px) rotateX(3deg) rotateY(-1.8deg) scale(1.018);
         box-shadow: 0 40px 58px -22px rgba(22, 32, 43, 0.68),
                     0 18px 28px -16px rgba(22, 32, 43, 0.38),
-                    0 1px 0 rgba(255, 255, 255, 0.88) inset,
-                    0 -1px 0 rgba(140, 109, 63, 0.16) inset;
+                    0 1px 0 rgba(255, 255, 255, 0.96) inset,
+                    0 -2px 0 rgba(140, 109, 63, 0.28) inset,
+                    0 0 0 1px rgba(255, 255, 255, 0.66);
       }
       .card-lift:hover::after,
       .card-lift:focus-within::after {
@@ -362,18 +367,24 @@
       }
     }
     .dark .card-lift {
+      border-color: rgba(var(--bronze-400), 0.58);
       box-shadow: 0 26px 46px -20px rgba(0, 0, 0, 0.78),
                   0 10px 22px -12px rgba(0, 0, 0, 0.48),
-                  0 1px 0 rgba(255, 255, 255, 0.08) inset;
+                  0 1px 0 rgba(255, 255, 255, 0.14) inset,
+                  0 -2px 0 rgba(0, 0, 0, 0.26) inset,
+                  0 0 0 1px rgba(255, 255, 255, 0.06);
     }
     .dark .card-lift::after {
       background: rgba(0, 0, 0, 0.62);
     }
     .dark .card-lift:hover,
     .dark .card-lift:focus-within {
+      border-color: rgba(var(--bronze-400), 0.86);
       box-shadow: 0 42px 62px -22px rgba(0, 0, 0, 0.84),
                   0 18px 30px -16px rgba(0, 0, 0, 0.60),
-                  0 1px 0 rgba(255, 255, 255, 0.12) inset;
+                  0 1px 0 rgba(255, 255, 255, 0.18) inset,
+                  0 -2px 0 rgba(0, 0, 0, 0.32) inset,
+                  0 0 0 1px rgba(255, 255, 255, 0.08);
     }
     .floating-section {
       position: relative;
@@ -396,18 +407,23 @@
       background: rgba(0, 0, 0, 0.32);
     }
     .floating-panel {
+      border-width: 2px;
+      border-color: rgba(var(--bronze-600), 0.34);
       box-shadow: 0 20px 38px -20px rgba(22, 32, 43, 0.40),
                   0 7px 14px -10px rgba(22, 32, 43, 0.22),
-                  0 1px 0 rgba(255, 255, 255, 0.82) inset;
+                  0 1px 0 rgba(255, 255, 255, 0.92) inset,
+                  0 -1px 0 rgba(140, 109, 63, 0.18) inset;
       transform: perspective(1200px) translateY(-2px) rotateX(0.4deg);
       transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
     }
     @media (hover: hover) and (prefers-reduced-motion: no-preference) {
       .floating-panel:hover,
       .floating-panel:focus-within {
+        border-color: rgba(var(--bronze-600), 0.64);
         transform: perspective(900px) translateY(-7px) rotateX(1.5deg);
         box-shadow: 0 30px 44px -22px rgba(22, 32, 43, 0.62),
-                    0 1px 0 rgba(255, 255, 255, 0.82) inset;
+                    0 1px 0 rgba(255, 255, 255, 0.96) inset,
+                    0 -1px 0 rgba(140, 109, 63, 0.22) inset;
       }
       button:not(:disabled),
       a.rounded-xl,
@@ -429,8 +445,12 @@
     #mobileMenuBtn,
     [data-modal-initial],
     .copy-btn {
+      border-width: 2px;
+      border-color: rgba(var(--bronze-400), 0.68);
       box-shadow: 0 8px 14px -10px rgba(12, 20, 34, 0.78),
-                  0 1px 0 rgba(255, 255, 255, 0.16) inset;
+                  0 1px 0 rgba(255, 255, 255, 0.38) inset,
+                  0 -2px 0 rgba(12, 20, 34, 0.24) inset,
+                  0 0 0 1px rgba(255, 255, 255, 0.12);
     }
     .hero-social-links svg,
     header svg,
