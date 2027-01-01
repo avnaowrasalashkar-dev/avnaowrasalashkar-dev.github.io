@@ -194,6 +194,55 @@
       unicode-bidi: isolate;
       display: inline-block;
     }
+    .social-dock {
+      position: fixed;
+      z-index: 40;
+      left: 1rem;
+      bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      direction: ltr;
+      padding: 0.45rem;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 9999px;
+      background: rgba(var(--slate-950) / 0.92);
+      box-shadow: 0 10px 30px rgba(12, 20, 34, 0.28);
+      backdrop-filter: blur(10px);
+    }
+    .social-dock a {
+      width: 2.5rem;
+      height: 2.5rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 9999px;
+      color: #f7f5f0;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.06);
+      transition: transform 180ms ease, background-color 180ms ease, border-color 180ms ease;
+    }
+    .social-dock a:hover {
+      transform: translateY(-3px);
+      background: rgba(var(--bronze-500) / 0.28);
+      border-color: rgba(var(--bronze-400) / 0.8);
+    }
+    .social-dock svg {
+      width: 1.05rem;
+      height: 1.05rem;
+      fill: currentColor;
+    }
+    @media (max-width: 640px) {
+      .social-dock {
+        left: 0.65rem;
+        bottom: 0.65rem;
+        gap: 0.35rem;
+      }
+      .social-dock a {
+        width: 2.25rem;
+        height: 2.25rem;
+      }
+    }
     .ext-arrow {
       width: 0.85em;
       height: 0.85em;
@@ -753,6 +802,21 @@
       </div>
     </div>
   </footer>
+
+  <nav class="social-dock" aria-label="روابط الحسابات الاجتماعية">
+    <a href="https://www.facebook.com/share/19f3EmV8qm/" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.2 8.2V6.8c0-.7.5-.9.9-.9h2.3V2.3L14.3 2c-3.3 0-4 2.5-4 4.1v2.1H7.8v3.9h2.5V22h3.9V12.1h2.9l.4-3.9h-3.3Z"/></svg>
+    </a>
+    <a href="https://www.youtube.com/@AlAshkarNaowras" target="_blank" rel="noopener noreferrer" aria-label="YouTube" title="YouTube">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4L16 12l-6.4 3.6Z"/></svg>
+    </a>
+    <a href="https://www.linkedin.com/in/naowras-alashkar/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05a3.74 3.74 0 0 1 3.37-1.85c3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12Zm1.78 13.02H3.56V9h3.56v11.45ZM22.22 0H1.77C.8 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>
+    </a>
+    <a href="https://x.com/AvNaowras" target="_blank" rel="noopener noreferrer" aria-label="X" title="X">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.77 7.74L23.2 22h-6.24l-4.89-6.39L6.47 22H3.35l7.25-8.29L2.98 2h6.4l4.42 5.84L18.9 2Zm-1.1 17.84h1.72L8.44 4.05H6.61l11.19 15.79Z"/></svg>
+    </a>
+  </nav>
 
   <!-- Book Details & Citation Modal -->
   <div id="bookModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slatebrand-950/65 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
